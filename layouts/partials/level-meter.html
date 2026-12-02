@@ -5,20 +5,12 @@
   are lit, numbered in order (--i) so the bar can fill as it scrolls into view.
   The first unfinished course is the next quest.
 */ -}}
-{{- $courses := hugo.Data.claude_academy.courses -}}
-{{- $total := 0 -}}
-{{- $done := 0 -}}
-{{- $level := 0 -}}
-{{- $next := -1 -}}
-{{- range $i, $c := $courses -}}
-  {{- $total = add $total $c.lessons -}}
-  {{- if $c.completed -}}
-    {{- $done = add $done $c.lessons -}}
-    {{- $level = add $level 1 -}}
-  {{- else if lt $next 0 -}}
-    {{- $next = $i -}}
-  {{- end -}}
-{{- end -}}
+{{- $stats := partial "claude-academy-stats.html" . -}}
+{{- $courses := $stats.courses -}}
+{{- $total := $stats.total -}}
+{{- $done := $stats.done -}}
+{{- $level := $stats.level -}}
+{{- $next := $stats.next -}}
 
 <div class="cr-game" style="--cr-xp-done: {{ $done }}">
   <span class="cr-corner cr-corner-tl" aria-hidden="true"></span>
