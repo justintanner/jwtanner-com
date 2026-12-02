@@ -1,0 +1,32 @@
+# Claude Academy courses behind the homepage level meter
+# (layouts/partials/level-meter.html), in the order Justin takes them.
+#
+# When he finishes a course, set its `completed` date (quoted, YYYY-MM-DD) and
+# `verify`, the academy.claude.com/verify/ link printed on the badge. The meter
+# counts levels and lessons from this file, and the first course without a
+# `completed` date is shown as the next quest. `lessons` is the lesson count on
+# the course's Academy page.
+collection: "https://academy.claude.com/collections/build-with-claude"
+courses:
+  - title: "Claude Code 101"
+    url: "https://academy.claude.com/courses/claude-code-101"
+    lessons: 12
+    completed: "2026-12-01"
+    verify: "https://academy.claude.com/verify/e7a6559f6aa859bd82c92f45f230c809"
+  - title: "Claude Code in action"
+    url: "https://academy.claude.com/courses/claude-code-in-action"
+    lessons: 9
+    completed: "2026-12-02"
+    verify: "https://academy.claude.com/verify/ba71966925fb7dd907ed462b89aa74af"
+  - title: "Introduction to subagents"
+    url: "https://academy.claude.com/courses/introduction-to-subagents"
+    lessons: 4
+  - title: "Claude Platform 101"
+    url: "https://academy.claude.com/courses/claude-platform-101"
+    lessons: 13
+  - title: "Introduction to Model Context Protocol"
+    url: "https://academy.claude.com/courses/introduction-to-model-context-protocol"
+    lessons: 10
+  - title: "Introduction to evals"
+    url: "https://academy.claude.com/courses/introduction-to-evals"
+    lessons: 4

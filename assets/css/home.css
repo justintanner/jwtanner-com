@@ -755,6 +755,295 @@ a.cr-card:hover {
   color: var(--cr-text);
 }
 
+/* ---- Certificates: the level meter --------------------------------- */
+
+/* The bar fills as it scrolls into view (see Motion). Browsers without
+   scroll-driven animations show it full. */
+@property --cr-xp {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.cr-pixel,
+.cr-level-num {
+  font-family: "Press Start 2P", var(--cr-mono);
+  font-weight: 400;
+}
+
+.cr-game {
+  position: relative;
+  margin-top: clamp(32px, 3.4vw, 48px);
+  border: 1px solid var(--cr-line);
+  background:
+    repeating-linear-gradient(0deg, rgba(47, 224, 255, .025) 0 1px, transparent 1px 4px),
+    var(--cr-panel);
+}
+
+.cr-game-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--cr-line);
+  font: 11px/1.3 var(--cr-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+.cr-game-bar span:first-child {
+  color: var(--cr-accent);
+}
+
+.cr-hud {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  padding: clamp(22px, 2.6vw, 34px) clamp(18px, 2.6vw, 34px);
+  border-bottom: 1px solid var(--cr-line);
+}
+
+.cr-level {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px 18px;
+  border: 2px solid var(--cr-accent);
+  background: var(--cr-bg);
+  box-shadow: 0 0 0 4px var(--cr-bg), 0 0 0 5px var(--cr-line-strong);
+}
+
+.cr-level-label {
+  font: 700 11px/1 var(--cr-mono);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+.cr-level-num {
+  font-size: clamp(34px, 3.4vw, 48px);
+  line-height: 1;
+  color: var(--cr-accent);
+  text-shadow: 4px 4px 0 #0E4A5C;
+}
+
+.cr-xp-panel {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cr-xp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  font: 12px/1.4 var(--cr-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+.cr-xp-head b {
+  margin-right: 6px;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--cr-white);
+}
+
+.cr-xp {
+  --cr-xp: var(--cr-xp-done);
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 5px;
+  border: 2px solid var(--cr-line-strong);
+  background: var(--cr-bg);
+}
+
+.cr-xp-group {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cr-xp-cells {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  height: 26px;
+  overflow: hidden;
+}
+
+.cr-xp-cells > span {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--cr-grid);
+  box-shadow: inset 0 0 0 1px var(--cr-line-soft);
+}
+
+.cr-xp-group.is-done .cr-xp-cells > span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cr-accent);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, .45), inset 0 -4px 0 rgba(0, 0, 0, .2);
+  opacity: clamp(0, calc(var(--cr-xp) - var(--i)), 1);
+}
+
+.cr-xp-group.is-done .cr-xp-cells {
+  filter: drop-shadow(0 0 6px rgba(47, 224, 255, .45));
+}
+
+/* Once the bar is full, a highlight sweeps across each cleared course in
+   turn. */
+.cr-xp-group.is-done .cr-xp-cells::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: clamp(0, calc(var(--cr-xp) - var(--cr-xp-done) + 1), 1);
+  background: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, .55) 50%, transparent 58%) 100% 0 / 300% 100% no-repeat;
+  animation: cr-xp-shine 4s steps(20) infinite;
+  animation-delay: calc(var(--g) * .35s);
+  pointer-events: none;
+}
+
+.cr-xp-group.is-next .cr-xp-cells > span {
+  box-shadow: inset 0 0 0 1px rgba(255, 176, 46, .55);
+}
+
+.cr-xp-group.is-next .cr-xp-cells > span:first-child {
+  background: var(--cr-amber);
+  animation: cr-blink 1.1s steps(1) infinite;
+}
+
+.cr-xp-tag {
+  margin-top: 6px;
+  font: 10px/1 var(--cr-mono);
+  letter-spacing: .1em;
+  color: var(--cr-muted);
+}
+
+.cr-xp-group.is-done .cr-xp-tag {
+  color: var(--cr-accent);
+}
+
+.cr-xp-group.is-next .cr-xp-tag {
+  color: var(--cr-amber);
+}
+
+.cr-quest {
+  display: grid;
+  grid-template-columns: 20px 34px minmax(0, 1fr) 110px 200px 96px;
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  padding: 8px 18px;
+  border-top: 1px solid var(--cr-line-soft);
+}
+
+.cr-quest:first-child {
+  border-top: 0;
+}
+
+.cr-quest-icon {
+  display: flex;
+  color: var(--cr-line-strong);
+}
+
+.cr-quest.is-done .cr-quest-icon {
+  color: var(--cr-amber);
+}
+
+.cr-quest.is-next .cr-quest-icon {
+  color: var(--cr-amber);
+  animation: cr-nudge 1.1s steps(1) infinite;
+}
+
+.cr-quest-num {
+  font: 700 13px/1.3 var(--cr-mono);
+  color: var(--cr-muted);
+}
+
+.cr-quest.is-done .cr-quest-num {
+  color: var(--cr-accent);
+}
+
+.cr-quest-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cr-white);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.cr-quest-title:hover {
+  text-decoration: underline;
+}
+
+.cr-quest.is-locked .cr-quest-title {
+  color: var(--cr-muted);
+}
+
+.cr-quest-lessons,
+.cr-quest-status {
+  font: 12px/1.3 var(--cr-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cr-muted);
+}
+
+.cr-quest-status {
+  grid-column: 5;
+}
+
+.cr-quest.is-done .cr-quest-status {
+  color: var(--cr-accent);
+}
+
+.cr-quest.is-next .cr-quest-status {
+  font-family: "Press Start 2P", var(--cr-mono);
+  font-size: 10px;
+  letter-spacing: 0;
+  color: var(--cr-amber);
+}
+
+.cr-quest-verify {
+  grid-column: 6;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--cr-line-strong);
+  font: 500 11px/1 var(--cr-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cr-text);
+  transition: border-color .16s ease, color .16s ease;
+}
+
+.cr-quest-verify:hover {
+  border-color: var(--cr-white);
+  color: var(--cr-white);
+}
+
+.cr-quest-verify svg {
+  width: 12px;
+  height: 12px;
+}
+
 /* ---- Contact band and footer --------------------------------------- */
 
 .cr-contact {
@@ -851,13 +1140,38 @@ a.cr-card:hover {
   to { transform: translateX(-78%); }
 }
 
+@keyframes cr-xp-shine {
+  to { background-position: 0 0; }
+}
+
+@keyframes cr-xp-fill {
+  from { --cr-xp: 0; }
+}
+
+@keyframes cr-nudge {
+  50% { transform: translateX(3px); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cr-xp {
+      animation: cr-xp-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .cr-caret,
-  .cr-pan {
+  .cr-pan,
+  .cr-xp-group.is-done .cr-xp-cells::after,
+  .cr-xp-group.is-next .cr-xp-cells > span:first-child,
+  .cr-quest.is-next .cr-quest-icon {
     animation: none;
   }
 }
@@ -892,6 +1206,22 @@ a.cr-card:hover {
 
   .cr-window-bar {
     padding-right: 14px;
+  }
+
+  .cr-quest {
+    grid-template-columns: 20px 34px minmax(0, 1fr) 190px 96px;
+  }
+
+  .cr-quest-lessons {
+    display: none;
+  }
+
+  .cr-quest-status {
+    grid-column: 4;
+  }
+
+  .cr-quest-verify {
+    grid-column: 5;
   }
 }
 
@@ -1172,6 +1502,121 @@ a.cr-card:hover {
 
   .cr-card-url {
     margin-top: 4px;
+  }
+
+  .cr-game {
+    margin-top: 24px;
+  }
+
+  .cr-game-bar {
+    padding: 10px 14px;
+    font-size: 10px;
+  }
+
+  .cr-game-source {
+    display: none;
+  }
+
+  /* The bar takes the full width under the level and the XP counts. */
+  .cr-hud {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "level head"
+      "bar bar";
+    align-items: center;
+    gap: 14px 16px;
+    padding: 18px 14px;
+  }
+
+  .cr-xp-panel {
+    display: contents;
+  }
+
+  .cr-level {
+    grid-area: level;
+    gap: 8px;
+    padding: 10px 10px 12px;
+  }
+
+  .cr-level-label {
+    font-size: 9px;
+  }
+
+  .cr-level-num {
+    font-size: 26px;
+    text-shadow: 3px 3px 0 #0E4A5C;
+  }
+
+  .cr-xp-head {
+    grid-area: head;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: .08em;
+  }
+
+  .cr-xp-head b {
+    font-size: 11px;
+  }
+
+  .cr-xp {
+    grid-area: bar;
+    gap: 4px;
+    margin-top: 0;
+    padding: 3px;
+  }
+
+  .cr-xp-cells {
+    gap: 1px;
+    height: 18px;
+  }
+
+  .cr-xp-tag {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .cr-quest {
+    grid-template-columns: 16px 26px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon num title title"
+      ". . status verify";
+    gap: 6px 10px;
+    padding: 14px;
+  }
+
+  .cr-quest-icon {
+    grid-area: icon;
+  }
+
+  .cr-quest-num {
+    grid-area: num;
+    font-size: 12px;
+  }
+
+  .cr-quest-title {
+    grid-area: title;
+    font-size: 16px;
+  }
+
+  .cr-quest-lessons {
+    display: none;
+  }
+
+  .cr-quest-status {
+    grid-area: status;
+    font-size: 11px;
+  }
+
+  .cr-quest.is-next .cr-quest-status {
+    font-size: 9px;
+  }
+
+  .cr-quest-verify {
+    grid-area: verify;
+    min-height: 32px;
   }
 
   .cr-contact .cr-wrap {

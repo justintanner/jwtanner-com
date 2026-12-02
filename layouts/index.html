@@ -16,7 +16,9 @@
 {{- $commits := partial "recent-commits.html" . -}}
 {{- $repo := "https://github.com/justintanner/jwtanner-com" -}}
 {{- $published := now -}}
-{{- $gasCityNumber := cond (gt (len $shots) 0) "03" "02" -}}
+{{- $gasCity := cond (gt (len $shots) 0) 3 2 -}}
+{{- $gasCityNumber := printf "%02d" $gasCity -}}
+{{- $certsNumber := printf "%02d" (add $gasCity 1) -}}
 
 <main class="cr">
   <section class="cr-top">
@@ -31,6 +33,9 @@
         <a href="#unreleased">Unreleased</a>
         {{- end }}
         <a href="#gas-city">Gas City</a>
+        {{- with hugo.Data.claude_academy.courses }}
+        <a href="#certificates">Certs</a>
+        {{- end }}
         <a href="/archive/">Archive</a>
         <a class="cr-nav-cta" href="mailto:hey@jwtanner.com">Contact</a>
       </nav>
@@ -214,6 +219,21 @@
       </div>
     </div>
   </section>
+
+  {{- with hugo.Data.claude_academy.courses }}
+  <section class="cr-section cr-section-alt" id="certificates">
+    <div class="cr-wrap">
+      <div class="cr-section-head">
+        <div>
+          <p class="cr-kicker">{{ $certsNumber }} / Certificates</p>
+          <h2 class="cr-h2">Leveling up on Claude.</h2>
+        </div>
+        <p class="cr-section-intro">I'm working through the developer courses on Anthropic's Claude Academy. Each certificate I earn clears a level, and each one links to its verification page.</p>
+      </div>
+      {{ partial "level-meter.html" $ }}
+    </div>
+  </section>
+  {{- end }}
 
   <section class="cr-contact" id="contact">
     <div class="cr-wrap">
