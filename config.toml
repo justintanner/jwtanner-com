@@ -11,7 +11,7 @@ disableKinds = ['taxonomy', 'term']
   author = 'Justin Tanner'
   github = 'https://github.com/justintanner'
   og_image = '/og.jpg'
-  sitename = 'Justin Tanner: Agent Factories'
+  sitename = 'Justin Tanner: Software Factories'
 
 [markup.goldmark.renderer]
   unsafe = true

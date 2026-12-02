@@ -1,143 +1,187 @@
 {{- define "main" -}}
-{{- $profileOriginal := .Resources.GetMatch "profile.jpg" -}}
-{{- $profileSmall := $profileOriginal.Fill "320x320 Center" -}}
-{{- $profileMedium := $profileOriginal.Fill "480x480 Center" -}}
-{{- $profileLarge := $profileOriginal.Fill "610x610 Center" -}}
+{{- /* Avatar: a square around the face (x 160–519, y 95–454 of the 610px
+       original), at three times the 40px it is shown at. */ -}}
+{{- $profile := .Resources.GetMatch "profile.jpg" -}}
+{{- $avatar := (($profile.Crop "519x454 TopLeft").Crop "359x359 BottomRight").Resize "120x120 webp q85" -}}
 
-{{- /* Screenshots listed in front matter that have a matching page resource. */ -}}
+{{- /* Screenshots listed in front matter that have a matching page resource.
+       The first one also fills the dashboard window in the hero. */ -}}
 {{- $shots := slice -}}
 {{- range $shot := .Params.screenshots -}}
   {{- with $.Resources.GetMatch $shot.file -}}
-    {{- $shots = $shots | append (dict "img" . "title" $shot.title "caption" $shot.caption "alt" $shot.alt) -}}
+    {{- $shots = $shots | append (dict "orig" . "img" (.Process "webp q85 drawing") "title" $shot.title "caption" $shot.caption "alt" $shot.alt "badge" $shot.badge) -}}
   {{- end -}}
 {{- end -}}
 
-<main class="home-page">
-  <section class="home-hero">
-    <div class="home-container">
-      <nav class="home-nav" aria-label="Primary">
-        <a class="home-mark" href="/">JT</a>
-        <div class="home-nav-links">
-          <a href="#factory">Factory</a>
-          <a href="/archive/">Archive</a>
-          <a href="mailto:hey@jwtanner.com">Contact</a>
-        </div>
+{{- $commits := partial "recent-commits.html" . -}}
+{{- $repo := "https://github.com/justintanner/jwtanner-com" -}}
+{{- $published := now -}}
+{{- $gasCityNumber := cond (gt (len $shots) 0) "03" "02" -}}
+
+<main class="cr">
+  <section class="cr-top">
+    <header class="cr-wrap cr-header">
+      <a class="cr-brand" href="/">
+        <span class="cr-mark" aria-hidden="true">JT</span>
+        <span class="cr-name">Justin Tanner</span>
+      </a>
+      <nav class="cr-nav" aria-label="Primary">
+        <a href="#factory">Factory</a>
+        {{- with $shots }}
+        <a href="#unreleased">Unreleased</a>
+        {{- end }}
+        <a href="#gas-city">Gas City</a>
+        <a href="/archive/">Archive</a>
+        <a class="cr-nav-cta" href="mailto:hey@jwtanner.com">Contact</a>
       </nav>
+    </header>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Agent factories</p>
-          <h1>Justin Tanner</h1>
-          <p class="hero-lede">
-            I build agent factories: fleets of coding agents that take work from a queue, ship it, and show their proof. Mine runs on Gas City.
-          </p>
-
-          <div class="hero-actions" aria-label="Contact links">
-            <a class="btn-primary-home" href="mailto:hey@jwtanner.com">{{ partial "svgs/bi-envelope.html" }} Contact me</a>
-            <a class="btn-secondary-home" href="#factory">How it works</a>
-          </div>
-
-          <div class="hero-links">
-            <a href="https://github.com/justintanner">{{ partial "svgs/bi-github.html" }} GitHub</a>
-            <a href="https://x.com/justinwtanner">{{ partial "svgs/bi-twitter-x.html" }} Twitter</a>
-            <a href="/archive/">Archive</a>
-          </div>
+    <div class="cr-wrap cr-hero">
+      <div class="cr-hero-copy">
+        <p class="cr-eyebrow">
+          <span class="cr-avatar"><img src="{{ $avatar.RelPermalink }}" width="40" height="40" alt="Justin Tanner"></span>
+          <span>City: Superlzy · on Gas City</span>
+        </p>
+        <h1 class="cr-title">
+          <span>I build</span>
+          <span>software</span>
+          <span>factories.<span class="cr-caret" aria-hidden="true"></span></span>
+        </h1>
+        <p class="cr-lede">Fleets of coding agents that take work from a queue, ship it, and show their proof. Mine runs on Gas City.</p>
+        <div class="cr-actions">
+          <a class="cr-btn cr-btn-solid" href="mailto:hey@jwtanner.com">Contact me {{ partial "svgs/cr-arrow-right.html" }}</a>
+          <a class="cr-btn cr-btn-ghost" href="#factory">How it works {{ partial "svgs/cr-arrow-down.html" }}</a>
         </div>
+        <div class="cr-elsewhere">
+          <a href="https://github.com/justintanner">GitHub</a>
+          <a href="https://x.com/justinwtanner">X</a>
+          <a href="/archive/">Archive</a>
+        </div>
+      </div>
 
-        <div class="agent-panel" aria-label="Agent factory profile">
-          <div class="agent-panel-header">
-            <span></span>
-            <span></span>
-            <span></span>
+      {{- range first 1 $shots }}
+      <div class="cr-window">
+        <span class="cr-corner cr-corner-tl" aria-hidden="true"></span>
+        <span class="cr-corner cr-corner-bl" aria-hidden="true"></span>
+        <div class="cr-window-frame">
+          <div class="cr-window-bar">
+            <span>{{ .title }} · unreleased</span>
+            {{- with .badge }}
+            <span class="cr-demo">{{ . }}</span>
+            {{- end }}
           </div>
-          <div class="agent-card">
-            <img class="hero-avatar"
-                 width="160" height="160"
-                 sizes="(max-width: 575.98px) 140px, 160px"
-                 srcset="{{ $profileSmall.RelPermalink }} 320w,
-                         {{ $profileMedium.RelPermalink }} 480w,
-                         {{ $profileLarge.RelPermalink }} 610w"
-                 src="{{ $profileSmall.RelPermalink }}"
-                 loading="eager"
-                 decoding="async"
-                 alt="Justin Tanner">
-            <div class="agent-console">
-              <p><span>city</span> Superlzy, on Gas City</p>
-              <p><span>mayor</span> plans and routes the work</p>
-              <p><span>owners</span> one per project, seven today</p>
-              <p><span>models</span> Claude, Codex, Grok, Gemini</p>
-            </div>
+          <div class="cr-window-view">
+            <img class="cr-pan" src="{{ .img.RelPermalink }}" width="{{ .img.Width }}" height="{{ .img.Height }}" alt="" fetchpriority="high" decoding="async">
           </div>
         </div>
       </div>
+      {{- end }}
+    </div>
+
+    <div class="cr-stats">
+      <dl class="cr-wrap cr-stats-grid">
+        <div class="cr-stat"><dt>Mayor</dt><dd>1 · always on</dd></div>
+        <div class="cr-stat"><dt>Owners</dt><dd>7 · one per project</dd></div>
+        <div class="cr-stat"><dt>Models</dt><dd>Claude · Codex · Grok · Gemini</dd></div>
+        <div class="cr-stat"><dt>Published by an agent</dt><dd><time datetime="{{ $published.Format "2006-01-02" }}">{{ $published.Format "2 Jan 2006" }}</time></dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="home-section" id="factory">
-    <div class="home-container split-section">
-      <div class="section-heading">
-        <p class="eyebrow">Superlzy</p>
-        <h2>How my agent factory works.</h2>
-        <p class="section-intro">My city is called Superlzy. Its agents take work from a queue, ship it, and record proof of what they shipped.</p>
+  <section class="cr-section" id="factory">
+    <div class="cr-wrap">
+      <div class="cr-section-head">
+        <div>
+          <p class="cr-kicker">01 / Factory</p>
+          <h2 class="cr-h2">How my software factory works.</h2>
+        </div>
+        <p class="cr-section-intro">My city is called Superlzy. Its agents take work from a queue, ship it, and record proof of what they shipped.</p>
       </div>
-      <div class="work-list">
-        <div>
-          <h3>One Mayor plans and routes</h3>
+
+      <ol class="cr-flow">
+        <li class="cr-step">
+          <span class="cr-step-num" aria-hidden="true">01</span>
+          <h3>Queue</h3>
+          <p>Work waits as beads: small issues with dependencies, one store per project.</p>
+        </li>
+        <li class="cr-step">
+          <span class="cr-step-num" aria-hidden="true">02</span>
+          <h3>Mayor</h3>
           <p>An always-on Mayor agent plans the work and routes it to the projects.</p>
+        </li>
+        <li class="cr-step">
+          <span class="cr-step-num" aria-hidden="true">03</span>
+          <h3>Owner</h3>
+          <p>An owner agent claims a work item and works in its own git worktree.</p>
+        </li>
+        <li class="cr-step">
+          <span class="cr-step-num" aria-hidden="true">04</span>
+          <h3>Main</h3>
+          <p>It ships to the main branch.</p>
+        </li>
+        <li class="cr-step">
+          <span class="cr-step-num" aria-hidden="true">05</span>
+          <h3>Proof</h3>
+          <p>It records the evidence of what it shipped.</p>
+        </li>
+      </ol>
+
+      <div class="cr-proof-row">
+        {{- with $commits }}
+        <div class="cr-proof">
+          <p class="cr-proof-head">
+            <span>Proof · latest work shipped to this site</span>
+            <span>{{ $published.Format "2 Jan 2006" }}</span>
+          </p>
+          <ol class="cr-commits">
+            {{- range . }}
+            <li>
+              <a class="cr-commit" href="{{ $repo }}/commit/{{ .hash }}">
+                <span class="cr-commit-id">{{ .hash }}</span>
+                <span class="cr-commit-msg">{{ .subject }}</span>
+                <time class="cr-commit-date" datetime="{{ .date.Format "2006-01-02" }}">{{ .date.Format "2 Jan" }}</time>
+              </a>
+            </li>
+            {{- end }}
+          </ol>
         </div>
-        <div>
-          <h3>Each project has an owner</h3>
-          <p>An owner agent claims a work item, works in its own git worktree, ships to the main branch, and records the evidence. There are seven projects today.</p>
-        </div>
-        <div>
-          <h3>Several models</h3>
-          <p>The agents run on Claude, Codex, Grok and Gemini.</p>
+        {{- end }}
+        <div class="cr-side">
+          <p class="cr-count"><strong>7</strong><span>projects today, each with its own owner agent.</span></p>
+          <div class="cr-models">
+            <p>The agents run on</p>
+            <ul class="cr-chips">
+              <li>Claude</li>
+              <li>Codex</li>
+              <li>Grok</li>
+              <li>Gemini</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   {{- with $shots }}
-  <section class="home-section home-section-dark" id="unreleased">
-    <div class="home-container">
-      <div class="section-heading">
-        <p class="eyebrow">Unreleased work</p>
-        <h2>Screens from what I haven't released yet.</h2>
-      </div>
-    </div>
-
-    <div class="shot-list">
+  <section class="cr-section cr-section-alt" id="unreleased">
+    <div class="cr-wrap">
+      <p class="cr-kicker">02 / Unreleased work</p>
+      <h2 class="cr-h2">Screens from what I haven't released yet.</h2>
       {{- range . }}
-      {{- $img := .img }}
-      {{- $srcset := slice }}
-      {{- range slice 640 960 1288 1920 }}
-        {{- if lt . $img.Width }}
-          {{- $r := $img.Resize (printf "%dx webp q90 drawing" .) }}
-          {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) }}
-        {{- end }}
-      {{- end }}
-      {{- $largest := $img.Process "webp q90 drawing" }}
-      {{- $srcset = $srcset | append (printf "%s %dw" $largest.RelPermalink $largest.Width) }}
-      {{- $fallback := $largest }}
-      {{- if gt $img.Width 1288 }}
-        {{- $fallback = $img.Resize "1288x webp q90 drawing" }}
-      {{- end }}
-      <figure class="shot">
-        <a class="shot-frame" href="{{ $img.RelPermalink }}">
-          <img src="{{ $fallback.RelPermalink }}"
-               srcset="{{ delimit $srcset ", " }}"
-               sizes="(min-width: 1320px) 1288px, (max-width: 575.98px) calc(100vw - 24px), calc(100vw - 32px)"
-               width="{{ $img.Width }}" height="{{ $img.Height }}"
-               loading="lazy"
-               decoding="async"
-               alt="{{ .alt }}">
+      <figure class="cr-shot">
+        <a class="cr-shot-frame" href="{{ .orig.RelPermalink }}">
+          <span class="cr-corner cr-corner-tl" aria-hidden="true"></span>
+          <span class="cr-corner cr-corner-tr" aria-hidden="true"></span>
+          <span class="cr-corner cr-corner-bl" aria-hidden="true"></span>
+          <span class="cr-corner cr-corner-br" aria-hidden="true"></span>
+          <img src="{{ .img.RelPermalink }}" width="{{ .img.Width }}" height="{{ .img.Height }}" loading="lazy" decoding="async" alt="{{ .alt }}">
         </a>
-        <figcaption class="shot-caption">
+        <figcaption class="cr-shot-caption">
           <div>
             <h3>{{ .title }}</h3>
             <p>{{ .caption }}</p>
           </div>
-          <a href="{{ $img.RelPermalink }}">Open full size</a>
+          <a class="cr-btn cr-btn-ghost" href="{{ .orig.RelPermalink }}">Open full size {{ partial "svgs/cr-arrow-up-right.html" }}</a>
         </figcaption>
       </figure>
       {{- end }}
@@ -145,26 +189,25 @@
   </section>
   {{- end }}
 
-  <section class="home-section home-section-alt" id="gas-city">
-    <div class="home-container">
-      <div class="section-heading">
-        <p class="eyebrow">Gas City</p>
-        <h2>Superlzy runs on Gas City.</h2>
-      </div>
-
-      <div class="proof-grid">
-        <a class="proof-card" href="https://github.com/gastownhall/gascity">
-          <span>Open source</span>
+  <section class="cr-section" id="gas-city">
+    <div class="cr-wrap">
+      <p class="cr-kicker">{{ $gasCityNumber }} / Gas City</p>
+      <h2 class="cr-h2">Superlzy runs on Gas City.</h2>
+      <div class="cr-cards">
+        <a class="cr-card" href="https://github.com/gastownhall/gascity">
+          <span class="cr-card-label">Open source</span>
           <h3>Gas City</h3>
           <p>The open-source base Superlzy runs on. I operate it and extend it.</p>
+          <span class="cr-card-url">github.com/gastownhall/gascity {{ partial "svgs/cr-arrow-up-right.html" }}</span>
         </a>
-        <a class="proof-card" href="https://github.com/gastownhall/beads">
-          <span>Work tracking</span>
+        <a class="cr-card" href="https://github.com/gastownhall/beads">
+          <span class="cr-card-label">Work tracking</span>
           <h3>Beads</h3>
           <p>Work is tracked as beads: small issues with dependencies, one store per project.</p>
+          <span class="cr-card-url">github.com/gastownhall/beads {{ partial "svgs/cr-arrow-up-right.html" }}</span>
         </a>
-        <article class="proof-card">
-          <span>In the city</span>
+        <article class="cr-card">
+          <span class="cr-card-label">In the city</span>
           <h3>This website</h3>
           <p>One of the city's projects since 2 December 2026. An agent builds and publishes it, and the date in the footer is its last publish.</p>
         </article>
@@ -172,19 +215,21 @@
     </div>
   </section>
 
-  <section class="contact-band">
-    <div class="home-container contact-grid">
-      <div>
-        <p class="eyebrow">Contact</p>
-        <h2>Want to talk about agent factories?</h2>
-      </div>
-      <a class="btn-primary-home" href="mailto:hey@jwtanner.com">{{ partial "svgs/bi-envelope.html" }} hey@jwtanner.com</a>
+  <section class="cr-contact" id="contact">
+    <div class="cr-wrap">
+      <h2>Want to talk about software factories?</h2>
+      <a class="cr-mail" href="mailto:hey@jwtanner.com">hey@jwtanner.com {{ partial "svgs/cr-arrow-right.html" }}</a>
     </div>
   </section>
 
-  <footer class="home-footer">
-    <div class="home-container">
-      <p>Last updated <time datetime="{{ now.Format "2006-01-02" }}">{{ now.Format "2 January 2006" }}</time></p>
+  <footer class="cr-footer">
+    <div class="cr-wrap">
+      <p>Last publish <time datetime="{{ $published.Format "2006-01-02" }}">{{ $published.Format "2 January 2006" }}</time> · built and published by an agent</p>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/justintanner">GitHub</a>
+        <a href="https://x.com/justinwtanner">X</a>
+        <a href="/archive/">Archive</a>
+      </nav>
     </div>
   </footer>
 </main>

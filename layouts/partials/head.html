@@ -1,5 +1,14 @@
 {{ partial "meta.html" . }}
 
+{{- if .IsHome -}}
+{{- /* The homepage has its own stylesheet and fonts (assets/css/home.css). */ -}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+{{- $home := resources.Get "css/home.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $home.RelPermalink }}" integrity="{{ $home.Data.Integrity }}"/>
+{{- else -}}
+
 {{- if (eq .Section "posts") -}}
 {{- $charter := resources.Get "css/charter.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $charter.RelPermalink }}" integrity="{{ $charter.Data.Integrity }}" preload="yes" />
@@ -11,4 +20,4 @@
 {{- $bundle := slice $bootstrap $main $pygments | resources.Concat "bundle.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}"/>
 
-
+{{- end -}}
