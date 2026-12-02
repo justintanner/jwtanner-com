@@ -480,6 +480,18 @@ img[src$='?center'] {
   gap: 24px;
 }
 
+.home-footer {
+  padding: 20px 0;
+  border-top: 1px solid rgba(247, 242, 232, 0.14);
+  background: #171717;
+}
+
+.home-footer p {
+  margin: 0;
+  color: rgba(247, 242, 232, 0.6);
+  font-size: 13px;
+}
+
 .archive-page {
   min-height: 100vh;
   color: #171717;

@@ -150,5 +150,11 @@
       <a class="btn-primary-home" href="mailto:hey@jwtanner.com">{{ partial "svgs/bi-envelope.html" }} hey@jwtanner.com</a>
     </div>
   </section>
+
+  <footer class="home-footer">
+    <div class="home-container">
+      <p>Last updated <time datetime="{{ now.Format "2006-01-02" }}">{{ now.Format "2 January 2006" }}</time></p>
+    </div>
+  </footer>
 </main>
 {{- end -}}
