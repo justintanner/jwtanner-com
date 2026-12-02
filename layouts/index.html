@@ -1,7 +1,16 @@
 {{- define "main" -}}
 {{- $profileOriginal := .Resources.GetMatch "profile.jpg" -}}
 {{- $profileSmall := $profileOriginal.Fill "320x320 Center" -}}
+{{- $profileMedium := $profileOriginal.Fill "480x480 Center" -}}
 {{- $profileLarge := $profileOriginal.Fill "610x610 Center" -}}
+
+{{- /* Screenshots listed in front matter that have a matching page resource. */ -}}
+{{- $shots := slice -}}
+{{- range $shot := .Params.screenshots -}}
+  {{- with $.Resources.GetMatch $shot.file -}}
+    {{- $shots = $shots | append (dict "img" . "title" $shot.title "caption" $shot.caption "alt" $shot.alt) -}}
+  {{- end -}}
+{{- end -}}
 
 <main class="home-page">
   <section class="home-hero">
@@ -9,7 +18,7 @@
       <nav class="home-nav" aria-label="Primary">
         <a class="home-mark" href="/">JT</a>
         <div class="home-nav-links">
-          <a href="#builds">Builds</a>
+          <a href="#factory">Factory</a>
           <a href="/archive/">Archive</a>
           <a href="mailto:hey@jwtanner.com">Contact</a>
         </div>
@@ -17,25 +26,25 @@
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">AI agent builder</p>
+          <p class="eyebrow">Agent factories</p>
           <h1>Justin Tanner</h1>
           <p class="hero-lede">
-            I build practical AI agents, automations, and product prototypes for people who want software that can actually do the work.
+            I build agent factories: fleets of coding agents that take work from a queue, ship it, and show their proof. Mine runs on Gas City.
           </p>
 
           <div class="hero-actions" aria-label="Contact links">
             <a class="btn-primary-home" href="mailto:hey@jwtanner.com">{{ partial "svgs/bi-envelope.html" }} Contact me</a>
-            <a class="btn-secondary-home" href="#builds">See builds</a>
+            <a class="btn-secondary-home" href="#factory">How it works</a>
           </div>
 
           <div class="hero-links">
             <a href="https://github.com/justintanner">{{ partial "svgs/bi-github.html" }} GitHub</a>
-            <a href="https://x.com/fullcodetanner">{{ partial "svgs/bi-twitter-x.html" }} Twitter</a>
+            <a href="https://x.com/justinwtanner">{{ partial "svgs/bi-twitter-x.html" }} Twitter</a>
             <a href="/archive/">Archive</a>
           </div>
         </div>
 
-        <div class="agent-panel" aria-label="AI agent builder profile">
+        <div class="agent-panel" aria-label="Agent factory profile">
           <div class="agent-panel-header">
             <span></span>
             <span></span>
@@ -43,15 +52,20 @@
           </div>
           <div class="agent-card">
             <img class="hero-avatar"
-                 sizes="(max-width: 576px) 220px, 280px"
+                 width="160" height="160"
+                 sizes="(max-width: 575.98px) 140px, 160px"
                  srcset="{{ $profileSmall.RelPermalink }} 320w,
+                         {{ $profileMedium.RelPermalink }} 480w,
                          {{ $profileLarge.RelPermalink }} 610w"
                  src="{{ $profileSmall.RelPermalink }}"
+                 loading="eager"
+                 decoding="async"
                  alt="Justin Tanner">
             <div class="agent-console">
-              <p><span>agent</span> plan, build, inspect, ship</p>
-              <p><span>tools</span> code, browser, docs, data</p>
-              <p><span>mode</span> fast loops, real constraints</p>
+              <p><span>city</span> Superlzy, on Gas City</p>
+              <p><span>mayor</span> plans and routes the work</p>
+              <p><span>owners</span> one per project, seven today</p>
+              <p><span>models</span> Claude, Codex, Grok, Gemini</p>
             </div>
           </div>
         </div>
@@ -59,84 +73,101 @@
     </div>
   </section>
 
-  <section class="home-section" id="builds">
-    <div class="home-container">
-      <div class="section-heading">
-        <p class="eyebrow">What I build</p>
-        <h2>Agents that connect intent to execution.</h2>
-      </div>
-
-      <div class="capability-grid">
-        <article class="capability-card">
-          <span class="capability-kicker">01</span>
-          <h3>Tool-using assistants</h3>
-          <p>Agents that can inspect context, call tools, edit systems, and report back with a useful trail of decisions.</p>
-        </article>
-        <article class="capability-card">
-          <span class="capability-kicker">02</span>
-          <h3>Workflow automation</h3>
-          <p>Thin, targeted automation for repetitive technical or operational work where speed and reliability both matter.</p>
-        </article>
-        <article class="capability-card">
-          <span class="capability-kicker">03</span>
-          <h3>AI product prototypes</h3>
-          <p>Fast prototypes that test whether an AI feature is useful before turning it into heavier product machinery.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="home-section home-section-alt">
+  <section class="home-section" id="factory">
     <div class="home-container split-section">
       <div class="section-heading">
-        <p class="eyebrow">Working style</p>
-        <h2>Vibe coder energy, production instincts.</h2>
+        <p class="eyebrow">Superlzy</p>
+        <h2>How my agent factory works.</h2>
+        <p class="section-intro">My city is called Superlzy. Its agents take work from a queue, ship it, and record proof of what they shipped.</p>
       </div>
       <div class="work-list">
         <div>
-          <h3>Ship the smallest useful system</h3>
-          <p>Start with the workflow, wire the agent to real tools, then tighten the loop around actual user outcomes.</p>
+          <h3>One Mayor plans and routes</h3>
+          <p>An always-on Mayor agent plans the work and routes it to the projects.</p>
         </div>
         <div>
-          <h3>Keep the human in control</h3>
-          <p>Make agent behavior inspectable, reversible, and boring in the places where boring is the feature.</p>
+          <h3>Each project has an owner</h3>
+          <p>An owner agent claims a work item, works in its own git worktree, ships to the main branch, and records the evidence. There are seven projects today.</p>
         </div>
         <div>
-          <h3>Use the old skills</h3>
-          <p>Debugging, systems thinking, data modeling, and interface design still decide whether AI software works.</p>
+          <h3>Several models</h3>
+          <p>The agents run on Claude, Codex, Grok and Gemini.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="home-section">
+  {{- with $shots }}
+  <section class="home-section home-section-dark" id="unreleased">
     <div class="home-container">
       <div class="section-heading">
-        <p class="eyebrow">Proof</p>
-        <h2>A long trail of building useful things.</h2>
+        <p class="eyebrow">Unreleased work</p>
+        <h2>Screens from what I haven't released yet.</h2>
+      </div>
+    </div>
+
+    <div class="shot-list">
+      {{- range . }}
+      {{- $img := .img }}
+      {{- $srcset := slice }}
+      {{- range slice 640 960 1288 1920 }}
+        {{- if lt . $img.Width }}
+          {{- $r := $img.Resize (printf "%dx webp q90 drawing" .) }}
+          {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) }}
+        {{- end }}
+      {{- end }}
+      {{- $largest := $img.Process "webp q90 drawing" }}
+      {{- $srcset = $srcset | append (printf "%s %dw" $largest.RelPermalink $largest.Width) }}
+      {{- $fallback := $largest }}
+      {{- if gt $img.Width 1288 }}
+        {{- $fallback = $img.Resize "1288x webp q90 drawing" }}
+      {{- end }}
+      <figure class="shot">
+        <a class="shot-frame" href="{{ $img.RelPermalink }}">
+          <img src="{{ $fallback.RelPermalink }}"
+               srcset="{{ delimit $srcset ", " }}"
+               sizes="(min-width: 1320px) 1288px, (max-width: 575.98px) calc(100vw - 24px), calc(100vw - 32px)"
+               width="{{ $img.Width }}" height="{{ $img.Height }}"
+               loading="lazy"
+               decoding="async"
+               alt="{{ .alt }}">
+        </a>
+        <figcaption class="shot-caption">
+          <div>
+            <h3>{{ .title }}</h3>
+            <p>{{ .caption }}</p>
+          </div>
+          <a href="{{ $img.RelPermalink }}">Open full size</a>
+        </figcaption>
+      </figure>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="home-section home-section-alt" id="gas-city">
+    <div class="home-container">
+      <div class="section-heading">
+        <p class="eyebrow">Gas City</p>
+        <h2>Superlzy runs on Gas City.</h2>
       </div>
 
       <div class="proof-grid">
-        <a class="proof-card" href="/posts/hammerspoon-to-karabiner/">
-          <span>Automation</span>
-          <h3>Porting my Hammerspoon script to Karabiner</h3>
-          <p>A practical deep dive into keyboard automation and cross-app workflow control.</p>
+        <a class="proof-card" href="https://github.com/gastownhall/gascity">
+          <span>Open source</span>
+          <h3>Gas City</h3>
+          <p>The open-source base Superlzy runs on. I operate it and extend it.</p>
         </a>
-        <a class="proof-card" href="/posts/ten-years-of-tuckdb/">
-          <span>Software history</span>
-          <h3>Ten years of TuckDB</h3>
-          <p>Lessons from maintaining a long-running database of antique postcard history.</p>
+        <a class="proof-card" href="https://github.com/gastownhall/beads">
+          <span>Work tracking</span>
+          <h3>Beads</h3>
+          <p>Work is tracked as beads: small issues with dependencies, one store per project.</p>
         </a>
-        <a class="proof-card" href="/rtos/">
-          <span>Systems</span>
-          <h3>Realtime OS project</h3>
-          <p>An archived university embedded systems project, kept online for old links and search.</p>
-        </a>
-      </div>
-
-      <div class="archive-callout">
-        <p>Older writing and university projects now live in the archive, with original URLs preserved.</p>
-        <a href="/archive/">Browse archive</a>
+        <article class="proof-card">
+          <span>In the city</span>
+          <h3>This website</h3>
+          <p>One of the city's projects since 2 December 2026. An agent builds and publishes it, and the date in the footer is its last publish.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -145,7 +176,7 @@
     <div class="home-container contact-grid">
       <div>
         <p class="eyebrow">Contact</p>
-        <h2>Have an agent-shaped problem?</h2>
+        <h2>Want to talk about agent factories?</h2>
       </div>
       <a class="btn-primary-home" href="mailto:hey@jwtanner.com">{{ partial "svgs/bi-envelope.html" }} hey@jwtanner.com</a>
     </div>
