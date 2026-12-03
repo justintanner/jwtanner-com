@@ -2,7 +2,8 @@
 # (layouts/partials/level-meter.html), in the order Justin takes them.
 #
 # When he finishes a course, set its `completed` date (quoted, YYYY-MM-DD) and
-# `verify`, the academy.claude.com/verify/ link printed on the badge. The meter
+# `verify`, the academy.claude.com/verify/ link printed on the badge. Some courses
+# award no badge; leave `verify` out for those and no Verify link is shown. The meter
 # counts levels and lessons from this file, and the first course without a
 # `completed` date is shown as the next quest. `lessons` is the lesson count on
 # the course's Academy page.
@@ -21,6 +22,8 @@ courses:
   - title: "Introduction to subagents"
     url: "https://academy.claude.com/courses/introduction-to-subagents"
     lessons: 4
+    completed: "2026-12-03"
+    # no verify: the course page says it doesn't award a completion badge
   - title: "Claude Platform 101"
     url: "https://academy.claude.com/courses/claude-platform-101"
     lessons: 13
