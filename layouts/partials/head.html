@@ -1,12 +1,16 @@
 {{ partial "meta.html" . }}
 
-{{- if .IsHome -}}
-{{- /* The homepage has its own stylesheet and fonts (assets/css/home.css). */ -}}
+{{- if or .IsHome (eq .Type "pilot") -}}
+{{- /* Control Room pages share assets/css/home.css and its fonts. */ -}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap">
 {{- $home := resources.Get "css/home.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $home.RelPermalink }}" integrity="{{ $home.Data.Integrity }}"/>
+{{- if eq .Type "pilot" -}}
+{{- $pilot := resources.Get "css/pilot.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $pilot.RelPermalink }}" integrity="{{ $pilot.Data.Integrity }}"/>
+{{- end -}}
 {{- else -}}
 
 {{- if (eq .Section "posts") -}}
