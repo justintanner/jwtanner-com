@@ -3,6 +3,8 @@
        original), at three times the 40px it is shown at. */ -}}
 {{- $profile := .Resources.GetMatch "profile.jpg" -}}
 {{- $avatar := (($profile.Crop "519x454 TopLeft").Crop "359x359 BottomRight").Resize "120x120 webp q85" -}}
+{{- /* The same crop at twice the 180px it is shown at in About human. */ -}}
+{{- $portrait := (($profile.Crop "519x454 TopLeft").Crop "359x359 BottomRight").Resize "360x360 webp q85" -}}
 
 {{- /* The first screenshot listed in front matter that has a matching page
        resource is shown in the How it works block. */ -}}
@@ -109,6 +111,28 @@
           </figcaption>
         </figure>
         {{- end }}
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cr-section cr-human" id="human">
+    <div class="cr-wrap">
+      <div class="cr-human-grid">
+        <figure class="cr-human-photo">
+          <span class="cr-corner cr-corner-tl" aria-hidden="true"></span>
+          <span class="cr-corner cr-corner-br" aria-hidden="true"></span>
+          <img src="{{ $portrait.RelPermalink }}" width="180" height="180" loading="lazy" decoding="async" alt="Justin W. Tanner">
+        </figure>
+        <div>
+          <p class="cr-kicker">About human</p>
+          <h2 class="cr-h2">I'm Justin. I check the work.</h2>
+          <div class="cr-human-copy">
+            <p>I've shipped production software for 15+ years, led 20 developers as VP of Development, and added hundreds of automated tests so old code could change safely.</p>
+            <p>Since 2024 my own work has run through a city of AI agents every day. I know where agents go wrong, and I read what they ship before it reaches you.</p>
+            <p>I work alone, and I'm new to selling this. The first three pilots are free because I want case studies with real names on them.</p>
+          </div>
+        </div>
       </div>
 
       {{- with $academy.level }}
