@@ -480,6 +480,25 @@ body {
   text-wrap: balance;
 }
 
+.cr-h2 a {
+  text-decoration-color: var(--cr-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .14em;
+}
+
+.cr-h2 a:hover {
+  color: var(--cr-accent);
+}
+
+/* One sentence group per line; the intro paragraph then sits under the heading. */
+.cr-h2-lines > span {
+  display: block;
+}
+
+.cr-section-head.cr-section-head-stack > div {
+  flex-basis: 100%;
+}
+
 .cr-section-head {
   display: flex;
   flex-wrap: wrap;
