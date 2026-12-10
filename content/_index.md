@@ -1,6 +1,6 @@
 ---
 title: "Justin W. Tanner"
-description: "Justin W. Tanner builds software factories: he maps how work moves through a team and builds the AI agents that run it, with proof. The first process takes seven days. Zero fee for the first three teams that start in December 2026."
+description: "Justin W. Tanner builds software factories: he maps how work moves through a team and builds the AI agents that run it, reviewed by a senior software dev. The first process takes seven days. Zero fee for the first three teams that start in December 2026."
 image: "profile.jpg"
 
 # Screenshots of unreleased work. The first entry whose file exists next to
