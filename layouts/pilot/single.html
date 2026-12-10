@@ -1,0 +1,327 @@
+{{- define "main" -}}
+{{- $published := now -}}
+{{- $mailto := "mailto:hey@jwtanner.com?subject=7-Day%20Workflow%20Rescue%20Pilot&body=1.%20The%20workflow%20that%20keeps%20repeating%3A%0A%0A2.%20The%20tools%20it%20moves%20through%3A%0A%0A3.%20The%20staff%20hours%20it%20takes%20each%20week%3A%0A" -}}
+{{- $profile := site.Home.Resources.GetMatch "profile.jpg" -}}
+{{- $avatar := "" -}}
+{{- with $profile -}}
+  {{- $avatar = ((.Crop "519x454 TopLeft").Crop "359x359 BottomRight").Resize "120x120 webp q85" -}}
+{{- end -}}
+
+<main class="cr cr-pilot">
+  <section class="cr-top">
+    <header class="cr-wrap cr-header">
+      <a class="cr-brand" href="/">
+        <span class="cr-mark" aria-hidden="true">JT</span>
+        <span class="cr-name">Justin Tanner</span>
+      </a>
+      <nav class="cr-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#fit">Fit</a>
+        <a href="/archive/">Archive</a>
+        <a class="cr-nav-cta" href="#start">Start pilot</a>
+      </nav>
+    </header>
+
+    <div class="cr-wrap cr-pilot-hero">
+      <div class="cr-pilot-hero-copy">
+        <p class="cr-eyebrow">
+          {{- with $avatar }}
+          <span class="cr-avatar"><img src="{{ .RelPermalink }}" width="40" height="40" alt="Justin Tanner"></span>
+          {{- end }}
+          <span>7-Day Workflow Rescue Pilot</span>
+        </p>
+        <h1 class="cr-title cr-pilot-title">
+          <span>One workflow.</span>
+          <span>One automation.</span>
+          <span>Seven days.<span class="cr-caret" aria-hidden="true"></span></span>
+        </h1>
+        <p class="cr-lede">I build software factories. In seven calendar days, I map one recurring manual workflow across up to three existing systems and ship one auditable automation that cuts human handoffs by at least 50% across five agreed test cases.</p>
+        <p class="cr-pilot-audience">For technical or operations leads at English-speaking software and professional-services teams of roughly 5–50 people outside Thailand.</p>
+        <div class="cr-actions">
+          <a class="cr-btn cr-btn-solid" href="{{ $mailto }}">Send your three lines {{ partial "svgs/cr-arrow-right.html" }}</a>
+          <a class="cr-btn cr-btn-ghost" href="#how-it-works">How it works {{ partial "svgs/cr-arrow-down.html" }}</a>
+        </div>
+      </div>
+
+      <aside class="cr-pilot-panel" aria-label="December 2026 zero-fee edition">
+        <span class="cr-corner cr-corner-tl" aria-hidden="true"></span>
+        <span class="cr-corner cr-corner-tr" aria-hidden="true"></span>
+        <span class="cr-corner cr-corner-bl" aria-hidden="true"></span>
+        <span class="cr-corner cr-corner-br" aria-hidden="true"></span>
+        <div class="cr-pilot-panel-bar">
+          <span>December 2026 edition</span>
+          <span class="cr-demo">First 3 teams</span>
+        </div>
+        <div class="cr-pilot-panel-body">
+          <p class="cr-pilot-price"><strong>US$0</strong><span>for the first three teams that start in December 2026</span></p>
+          <ul class="cr-pilot-list">
+            <li>You provide the accounts and pay only your own third-party tool costs.</li>
+            <li>In return, I may publish a case study naming your team — you approve the text first.</li>
+            <li>If the five-case acceptance test passes, you give a two-sentence testimonial and a LinkedIn recommendation.</li>
+          </ul>
+        </div>
+        <div class="cr-pilot-panel-foot">
+          <span>After these three</span>
+          <strong>US$1,000 fixed</strong>
+        </div>
+      </aside>
+    </div>
+
+    <div class="cr-stats">
+      <dl class="cr-wrap cr-stats-grid">
+        <div class="cr-stat"><dt>Scope</dt><dd>1 recurring workflow</dd></div>
+        <div class="cr-stat"><dt>Systems</dt><dd>Up to 3 existing tools</dd></div>
+        <div class="cr-stat"><dt>Proof</dt><dd>5 agreed test cases</dd></div>
+        <div class="cr-stat"><dt>Timeline</dt><dd>7 calendar days</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cr-section" id="outcome">
+    <div class="cr-wrap">
+      <p class="cr-kicker">01 / Problem &amp; outcome</p>
+      <h2 class="cr-h2">Stop moving the same work by hand.</h2>
+      <div class="cr-pilot-split">
+        <article class="cr-pilot-box">
+          <span class="cr-card-label">The problem</span>
+          <h3>Status copied by hand, queues nobody trusts.</h3>
+          <p>Your team spends at least five hours each week moving the same work among email, spreadsheets, and task or project tools. Status is copied by hand, handoffs get missed, and nobody fully trusts the queue.</p>
+        </article>
+        <article class="cr-pilot-box cr-pilot-box-accent">
+          <span class="cr-card-label">The outcome</span>
+          <h3>At least 50% fewer human handoffs in seven days.</h3>
+          <p>In seven calendar days, I map one recurring workflow and deliver one auditable automation that cuts human handoffs by at least 50% across five test cases we agree on before work begins.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-section cr-section-alt" id="deliverables">
+    <div class="cr-wrap">
+      <div class="cr-section-head">
+        <div>
+          <p class="cr-kicker">02 / What you get</p>
+          <h2 class="cr-h2">One working automation, proven on your cases.</h2>
+        </div>
+        <p class="cr-section-intro">Designed for asynchronous delivery. Your required time is the intake, access and sample-case handoff, acceptance check, and final handoff.</p>
+      </div>
+
+      <ol class="cr-pilot-deliverables">
+        <li class="cr-pilot-item">
+          <span class="cr-step-num" aria-hidden="true">01</span>
+          <h3>Intake &amp; workflow map</h3>
+          <p>A 60–90 minute intake and a current-state map of your recurring workflow.</p>
+        </li>
+        <li class="cr-pilot-item">
+          <span class="cr-step-num" aria-hidden="true">02</span>
+          <h3>Baseline handoff count</h3>
+          <p>A measured human handoff baseline using five representative cases.</p>
+        </li>
+        <li class="cr-pilot-item">
+          <span class="cr-step-num" aria-hidden="true">03</span>
+          <h3>One working automation</h3>
+          <p>Built across up to three of your existing systems via APIs or reliable exports.</p>
+        </li>
+        <li class="cr-pilot-item">
+          <span class="cr-step-num" aria-hidden="true">04</span>
+          <h3>Audit trail &amp; fallback</h3>
+          <p>Every automated step records evidence, exceptions wait in a queue, and manual fallback stays intact.</p>
+        </li>
+        <li class="cr-pilot-item">
+          <span class="cr-step-num" aria-hidden="true">05</span>
+          <h3>Acceptance test &amp; runbook</h3>
+          <p>A five-case acceptance test, a short operational runbook, and a 30-minute handoff.</p>
+        </li>
+        <li class="cr-pilot-item">
+          <span class="cr-step-num" aria-hidden="true">06</span>
+          <h3>Seven days of bug-fix support</h3>
+          <p>Post-delivery bug-fix support for seven days after handoff.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cr-section" id="how-it-works">
+    <div class="cr-wrap">
+      <div class="cr-section-head">
+        <div>
+          <p class="cr-kicker">03 / How it works</p>
+          <h2 class="cr-h2">Four steps from manual queue to proof.</h2>
+        </div>
+        <p class="cr-section-intro">Scope and pass/fail criteria are locked before any build begins.</p>
+      </div>
+
+      <ol class="cr-flow cr-flow-4">
+        <li class="cr-step">
+          <span class="cr-step-num" aria-hidden="true">01</span>
+          <h3>Define</h3>
+          <p>Choose one repeated workflow, the three systems or fewer involved, five test cases, and the pass/fail result.</p>
+        </li>
+        <li class="cr-step">
+          <span class="cr-step-num" aria-hidden="true">02</span>
+          <h3>Map</h3>
+          <p>Identify manual touches, failure points, exceptions, and the smallest safe automation.</p>
+        </li>
+        <li class="cr-step">
+          <span class="cr-step-num" aria-hidden="true">03</span>
+          <h3>Build</h3>
+          <p>Connect existing APIs or exports using the simplest suitable low-code or custom-code approach.</p>
+        </li>
+        <li class="cr-step">
+          <span class="cr-step-num" aria-hidden="true">04</span>
+          <h3>Prove</h3>
+          <p>Run the five agreed cases, record results, document exceptions, and hand over the workflow.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cr-section cr-section-alt" id="pricing">
+    <div class="cr-wrap">
+      <div class="cr-section-head">
+        <div>
+          <p class="cr-kicker">04 / Pricing</p>
+          <h2 class="cr-h2">December zero-fee edition, then US$1,000 fixed.</h2>
+        </div>
+        <p class="cr-section-intro">Both editions include the exact same seven-day scope, deliverables, and five-case acceptance test.</p>
+      </div>
+
+      <div class="cr-pilot-pricing">
+        <article class="cr-tier cr-tier-featured">
+          <span class="cr-corner cr-corner-tl" aria-hidden="true"></span>
+          <span class="cr-corner cr-corner-tr" aria-hidden="true"></span>
+          <span class="cr-corner cr-corner-bl" aria-hidden="true"></span>
+          <span class="cr-corner cr-corner-br" aria-hidden="true"></span>
+          <div class="cr-tier-head">
+            <span class="cr-card-label">December 2026 zero-fee edition</span>
+            <span class="cr-tier-badge">First 3 teams</span>
+          </div>
+          <p class="cr-tier-price"><strong>US$0</strong><span>for the first three teams that start in December 2026</span></p>
+          <ul class="cr-pilot-list">
+            <li>You provide the accounts and pay only your own third-party tool costs.</li>
+            <li>In return, I may publish a case study that names your team — you approve the text before publication.</li>
+            <li>If the agreed acceptance test passes, you give a two-sentence testimonial and a LinkedIn recommendation.</li>
+          </ul>
+          <a class="cr-btn cr-btn-solid cr-tier-cta" href="{{ $mailto }}">Start with three lines {{ partial "svgs/cr-arrow-right.html" }}</a>
+        </article>
+
+        <article class="cr-tier">
+          <div class="cr-tier-head">
+            <span class="cr-card-label">Standard pilot</span>
+            <span class="cr-tier-note">After these three</span>
+          </div>
+          <p class="cr-tier-price"><strong>US$1,000</strong><span>fixed price</span></p>
+          <ul class="cr-pilot-list">
+            <li>50% scheduling deposit to start.</li>
+            <li>50% at handoff only if the agreed five-case acceptance test passes.</li>
+            <li>If the pilot cannot pass, you keep the workflow map and no-go findings and do not owe the delivery balance.</li>
+            <li>You provide the accounts and pay any third-party tool fees.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-section" id="fit">
+    <div class="cr-wrap">
+      <p class="cr-kicker">05 / Fit &amp; exclusions</p>
+      <h2 class="cr-h2">Who it fits, and what is not included.</h2>
+
+      <div class="cr-pilot-split">
+        <article class="cr-pilot-box cr-pilot-box-accent">
+          <span class="cr-card-label">Good fit</span>
+          <h3>Teams ready to rescue one weekly bottleneck.</h3>
+          <ul class="cr-pilot-list">
+            <li><strong>Teams outside Thailand</strong> — English-speaking software and professional-services teams of roughly 5–50 people.</li>
+            <li>The workflow repeats every week.</li>
+            <li>It consumes at least five staff hours per week.</li>
+            <li>The systems offer an API or reliable export.</li>
+            <li>One decision-maker can approve the acceptance test.</li>
+          </ul>
+        </article>
+
+        <article class="cr-pilot-box">
+          <span class="cr-card-label cr-card-label-muted">Not included</span>
+          <h3>Strict boundaries so the pilot finishes in seven days.</h3>
+          <ul class="cr-pilot-list cr-pilot-list-muted">
+            <li>No full product build, production-wide migration, or historical backfill.</li>
+            <li>No more than three systems.</li>
+            <li>No custom model training, scraping, or private-app approval.</li>
+            <li>No security remediation, regulated or highly sensitive data, or autonomous medical or financial decisions.</li>
+            <li>No 24/7 support or ongoing operations.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-section cr-section-alt" id="why-me">
+    <div class="cr-wrap">
+      <div class="cr-section-head">
+        <div>
+          <p class="cr-kicker">06 / Why me</p>
+          <h2 class="cr-h2">Software factories built for proof.</h2>
+        </div>
+        <p class="cr-section-intro">I ship systems that route real work across queues, record evidence of what ran, and leave edge cases for humans.</p>
+      </div>
+
+      <ul class="cr-pilot-track">
+        <li>More than a decade delivering full-stack software across back-end, front-end, databases, testing, and usability.</li>
+        <li>Led a 20-developer team and shipped AWS Lambda, DynamoDB, and NextJS work.</li>
+        <li>Maintained daily-workflow software used by scientific teams and added hundreds of automated tests so it could change safely.</li>
+        <li>Founded and built CollectionPub, from an Airtable-style interface and data model to published collection sites.</li>
+        <li>Currently build agent-orchestrated systems that route work across files, email, and task queues with evidence-backed completion and human exception handling.</li>
+      </ul>
+
+      <div class="cr-arch">
+        <div class="cr-pilot-panel-bar">
+          <span>Sanitized architecture example</span>
+          <span>Reference flow</span>
+        </div>
+        <ol class="cr-arch-steps">
+          <li><span>01</span><strong>Unstructured input arrives</strong></li>
+          <li><span>02</span><strong>Rules classify it</strong></li>
+          <li><span>03</span><strong>Agent proposes next action</strong></li>
+          <li><span>04</span><strong>Exceptions wait in a human queue</strong></li>
+          <li><span>05</span><strong>Completed action records evidence</strong></li>
+        </ol>
+        <p class="cr-arch-note">No private client or personal data is used in this example.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-contact cr-pilot-start" id="start">
+    <div class="cr-wrap">
+      <div class="cr-pilot-start-copy">
+        <p class="cr-pilot-start-kicker">Start with three lines</p>
+        <h2>Email me the workflow.</h2>
+        <ol class="cr-three-lines">
+          <li><span>01</span><span>The workflow that keeps repeating</span></li>
+          <li><span>02</span><span>The tools it moves through</span></li>
+          <li><span>03</span><span>The staff hours it takes each week</span></li>
+        </ol>
+        <p class="cr-pilot-start-note">I will tell you whether it fits this pilot and identify the smallest safe starting point.</p>
+      </div>
+      <div class="cr-pilot-start-action">
+        <a class="cr-mail" href="{{ $mailto }}">hey@jwtanner.com {{ partial "svgs/cr-arrow-right.html" }}</a>
+        <p class="cr-pilot-start-hint">Opens an email with the subject prefilled.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cr-footer">
+    <div class="cr-wrap">
+      <p>Last publish <time datetime="{{ $published.Format "2006-01-02" }}">{{ $published.Format "2 January 2006" }}</time> · built and published by an agent</p>
+      <nav aria-label="Elsewhere">
+        <a href="/">Home</a>
+        <a href="https://github.com/justintanner">GitHub</a>
+        <a href="https://x.com/justinwtanner">X</a>
+        <a href="/archive/">Archive</a>
+      </nav>
+    </div>
+  </footer>
+</main>
+{{- end -}}

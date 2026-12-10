@@ -1,0 +1,618 @@
+/* /pilot: 7-Day Workflow Rescue Pilot offer page.
+   Loaded on top of assets/css/home.css (Control Room tokens & base rules). */
+
+/* ---- Hero ---------------------------------------------------------- */
+
+.cr-pilot-hero {
+  padding-top: clamp(20px, 2.4vw, 36px);
+  padding-bottom: clamp(32px, 3.2vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.cr-pilot-hero-copy {
+  min-width: 0;
+}
+
+.cr-pilot-title {
+  font-size: clamp(40px, 4.9vw, 72px);
+}
+
+.cr-pilot .cr-lede {
+  max-width: 560px;
+}
+
+.cr-pilot-audience {
+  margin-top: 14px;
+  max-width: 560px;
+  font: 12px/1.6 var(--cr-mono);
+  letter-spacing: .04em;
+  color: var(--cr-text);
+}
+
+/* ---- December zero-fee panel (above the fold) ---------------------- */
+
+.cr-pilot-panel {
+  position: relative;
+  border: 1px solid var(--cr-accent);
+  background:
+    repeating-linear-gradient(0deg, rgba(47, 224, 255, .025) 0 1px, transparent 1px 4px),
+    var(--cr-panel);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+}
+
+.cr-pilot-panel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--cr-line);
+  font: 11px/1.3 var(--cr-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+.cr-pilot-panel-bar span:first-child {
+  color: var(--cr-accent);
+}
+
+.cr-pilot-panel-body {
+  padding: clamp(20px, 2.2vw, 28px);
+}
+
+.cr-pilot-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--cr-line-soft);
+}
+
+.cr-pilot-price strong {
+  font-size: clamp(44px, 4.4vw, 60px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--cr-accent);
+}
+
+.cr-pilot-price span {
+  flex: 1 1 200px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--cr-white);
+}
+
+.cr-pilot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--cr-text);
+}
+
+.cr-pilot-list li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.cr-pilot-list li::before {
+  content: "";
+  position: absolute;
+  top: .62em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--cr-accent);
+}
+
+.cr-pilot-list-muted {
+  color: var(--cr-muted);
+}
+
+.cr-pilot-list-muted li::before {
+  background: var(--cr-line-hover);
+}
+
+.cr-pilot-list strong {
+  color: var(--cr-white);
+  font-weight: 600;
+}
+
+.cr-pilot-panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(20px, 2.2vw, 28px);
+  border-top: 1px solid var(--cr-line);
+  background: var(--cr-bg-raised);
+  font: 12px/1.3 var(--cr-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+.cr-pilot-panel-foot strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cr-white);
+}
+
+/* ---- Two-column split panels (Problem/Outcome, Fit/Not included) --- */
+
+.cr-pilot-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: clamp(28px, 3vw, 42px);
+}
+
+.cr-pilot-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(22px, 2.4vw, 32px);
+  border: 1px solid var(--cr-line);
+  background: var(--cr-panel);
+}
+
+.cr-pilot-box-accent {
+  border-color: var(--cr-accent);
+}
+
+.cr-pilot-box h3 {
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cr-white);
+}
+
+.cr-pilot-box p {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--cr-muted);
+}
+
+.cr-pilot-box .cr-pilot-list {
+  margin-top: 6px;
+}
+
+.cr-card-label-muted {
+  color: var(--cr-amber);
+}
+
+/* ---- Deliverables 3x2 grid ----------------------------------------- */
+
+.cr-pilot-deliverables {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: clamp(28px, 3.2vw, 44px);
+}
+
+.cr-pilot-item {
+  padding: 22px;
+  border: 1px solid var(--cr-line);
+  background: var(--cr-panel);
+  transition: border-color .16s ease, background-color .16s ease;
+}
+
+.cr-pilot-item:hover {
+  border-color: var(--cr-line-hover);
+  background: var(--cr-panel-hover);
+}
+
+.cr-pilot-item h3 {
+  margin-top: 10px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--cr-white);
+}
+
+.cr-pilot-item p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--cr-muted);
+}
+
+/* ---- 4-step flow override ------------------------------------------ */
+
+@media (min-width: 1100px) {
+  .cr-flow.cr-flow-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---- Pricing comparison -------------------------------------------- */
+
+.cr-pilot-pricing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 12px;
+  margin-top: clamp(28px, 3.2vw, 44px);
+}
+
+.cr-tier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.6vw, 34px);
+  border: 1px solid var(--cr-line);
+  background: var(--cr-panel);
+}
+
+.cr-tier-featured {
+  border-color: var(--cr-accent);
+  background:
+    repeating-linear-gradient(0deg, rgba(47, 224, 255, .025) 0 1px, transparent 1px 4px),
+    var(--cr-panel);
+}
+
+.cr-tier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.cr-tier-badge {
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 176, 46, .55);
+  font: 700 11px/1.2 var(--cr-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--cr-amber);
+}
+
+.cr-tier-note {
+  font: 11px/1.2 var(--cr-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+.cr-tier-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin-top: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--cr-line-soft);
+}
+
+.cr-tier-price strong {
+  font-size: clamp(38px, 4vw, 54px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--cr-white);
+}
+
+.cr-tier-featured .cr-tier-price strong {
+  color: var(--cr-accent);
+}
+
+.cr-tier-price span {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--cr-muted);
+}
+
+.cr-tier-featured .cr-tier-price span {
+  color: var(--cr-text);
+}
+
+.cr-tier-cta {
+  margin-top: 26px;
+  align-self: flex-start;
+}
+
+/* ---- Why me & sanitized architecture example ----------------------- */
+
+.cr-pilot-track {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: clamp(28px, 3vw, 42px);
+}
+
+.cr-pilot-track li {
+  position: relative;
+  padding: 20px 22px 20px 36px;
+  border: 1px solid var(--cr-line);
+  background: var(--cr-panel);
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--cr-text);
+}
+
+.cr-pilot-track li:last-child {
+  grid-column: 1 / -1;
+  border-color: var(--cr-line-strong);
+}
+
+.cr-pilot-track li::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: 18px;
+  width: 6px;
+  height: 6px;
+  background: var(--cr-accent);
+}
+
+.cr-arch {
+  margin-top: 14px;
+  border: 1px solid var(--cr-line);
+  background: var(--cr-panel);
+}
+
+.cr-arch-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  padding: 20px 18px;
+}
+
+.cr-arch-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--cr-line-soft);
+  background: var(--cr-bg);
+}
+
+.cr-arch-steps li:last-child {
+  border-color: var(--cr-accent);
+}
+
+@media (min-width: 1100px) {
+  .cr-arch-steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -16px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--cr-accent);
+    border-right: 2px solid var(--cr-accent);
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
+
+.cr-arch-steps span {
+  font: 11px/1 var(--cr-mono);
+  letter-spacing: .16em;
+  color: var(--cr-accent);
+}
+
+.cr-arch-steps strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cr-white);
+}
+
+.cr-arch-note {
+  padding: 10px 18px 14px;
+  border-top: 1px solid var(--cr-line-soft);
+  font: 12px/1.4 var(--cr-mono);
+  color: var(--cr-muted);
+}
+
+/* ---- Start with three lines (cyan CTA band) ------------------------ */
+
+.cr-pilot-start .cr-wrap {
+  align-items: center;
+  gap: 28px 56px;
+}
+
+.cr-pilot-start-copy {
+  flex: 1 1 520px;
+  min-width: 0;
+  max-width: 720px;
+}
+
+.cr-pilot-start-kicker {
+  font: 700 12px/1.3 var(--cr-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--cr-bg);
+}
+
+.cr-pilot-start h2 {
+  margin-top: 10px;
+}
+
+.cr-three-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.cr-three-lines li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(5, 10, 16, .28);
+  background: rgba(5, 10, 16, .06);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--cr-bg);
+}
+
+.cr-three-lines li span:first-child {
+  font: 700 13px/1 var(--cr-mono);
+  letter-spacing: .1em;
+}
+
+.cr-pilot-start-note {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(5, 10, 16, .88);
+}
+
+.cr-pilot-start-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cr-pilot-start-hint {
+  font: 12px/1.4 var(--cr-mono);
+  color: rgba(5, 10, 16, .8);
+}
+
+/* ---- Responsive: tablet & narrow desktop --------------------------- */
+
+@media (max-width: 1040px) {
+  .cr-pilot-hero,
+  .cr-pilot-split,
+  .cr-pilot-pricing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cr-pilot-deliverables {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cr-arch-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* ---- Responsive: phone --------------------------------------------- */
+
+@media (max-width: 640px) {
+  .cr-pilot-hero {
+    padding-top: 18px;
+    padding-bottom: 28px;
+    gap: 24px;
+  }
+
+  .cr-pilot-title {
+    font-size: min(46px, 11.4vw);
+  }
+
+  .cr-pilot-audience {
+    font-size: 11.5px;
+  }
+
+  .cr-pilot-panel-bar {
+    padding: 10px 14px;
+    font-size: 10px;
+  }
+
+  .cr-pilot-panel-body {
+    padding: 18px 16px;
+  }
+
+  .cr-pilot-price strong {
+    font-size: 40px;
+  }
+
+  .cr-pilot-price span {
+    font-size: 15px;
+  }
+
+  .cr-pilot-list {
+    gap: 10px;
+    font-size: 14.5px;
+  }
+
+  .cr-pilot-panel-foot {
+    padding: 12px 16px;
+    font-size: 11px;
+  }
+
+  .cr-pilot-split,
+  .cr-pilot-deliverables,
+  .cr-pilot-pricing,
+  .cr-pilot-track,
+  .cr-arch-steps {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+  }
+
+  .cr-pilot-box,
+  .cr-tier {
+    padding: 20px 18px;
+  }
+
+  .cr-pilot-box h3 {
+    font-size: 21px;
+  }
+
+  .cr-pilot-box p {
+    font-size: 15px;
+  }
+
+  .cr-pilot-item {
+    padding: 18px;
+  }
+
+  .cr-pilot-item h3 {
+    font-size: 19px;
+  }
+
+  .cr-pilot-item p {
+    font-size: 14.5px;
+  }
+
+  .cr-tier-cta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .cr-pilot-track li {
+    padding: 16px 16px 16px 32px;
+    font-size: 14.5px;
+  }
+
+  .cr-pilot-track li::before {
+    top: 23px;
+    left: 14px;
+  }
+
+  .cr-arch-steps {
+    margin-top: 0;
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .cr-arch-note {
+    padding: 10px 14px 12px;
+    font-size: 11px;
+  }
+
+  .cr-three-lines li {
+    font-size: 15.5px;
+    padding: 10px 12px;
+  }
+
+  .cr-pilot-start-action {
+    width: 100%;
+  }
+}
