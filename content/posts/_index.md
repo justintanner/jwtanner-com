@@ -1,4 +1,4 @@
 ---
 title: "Writing"
-description: "Archived writing by Justin Tanner."
+description: "Archived writing by Justin W. Tanner."
 ---

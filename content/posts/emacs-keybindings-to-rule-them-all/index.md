@@ -1,7 +1,7 @@
 ---
 title: Emacs keybindings to rule them all
 description: How I used Hammerspoon and AutoHotkey to script a set universal keybindings.
-author: Justin Tanner
+author: Justin W. Tanner
 date: 2019-04-06
 image: "cover.jpg"
 ---

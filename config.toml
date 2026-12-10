@@ -1,6 +1,6 @@
 baseURL = 'https://jwtanner.com/'
 locale = 'en-US'
-title = 'Justin Tanner'
+title = 'Justin W. Tanner'
 pygmentsUseClassic = false
 pygmentsCodeFences = true
 pygmentsCodeFencesGuessSyntax = true
@@ -8,10 +8,10 @@ pygmentsUseClasses = true
 disableKinds = ['taxonomy', 'term']
 
 [params]
-  author = 'Justin Tanner'
+  author = 'Justin W. Tanner'
   github = 'https://github.com/justintanner'
   og_image = '/og.jpg'
-  sitename = 'Justin Tanner: Software Factories'
+  sitename = 'Justin W. Tanner: Software Factories'
 
 [markup.goldmark.renderer]
   unsafe = true

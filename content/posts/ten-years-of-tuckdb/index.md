@@ -1,7 +1,7 @@
 ---
 title: Ten years of TuckDB
 description: Thoughts on the last 10 years of TuckDB and our future plans.
-author: Justin Tanner
+author: Justin W. Tanner
 date: 2020-05-05
 image: "cover.jpg"
 ---

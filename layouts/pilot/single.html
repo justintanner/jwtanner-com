@@ -1,6 +1,6 @@
 {{- define "main" -}}
 {{- $published := now -}}
-{{- $mailto := "mailto:hey@jwtanner.com?subject=7-Day%20Workflow%20Rescue%20Pilot&body=1.%20The%20workflow%20that%20keeps%20repeating%3A%0A%0A2.%20The%20tools%20it%20moves%20through%3A%0A%0A3.%20The%20staff%20hours%20it%20takes%20each%20week%3A%0A" -}}
+{{- $mailto := "mailto:pilot@jwtanner.com?subject=7-Day%20Workflow%20Rescue%20Pilot&body=1.%20The%20workflow%20that%20keeps%20repeating%3A%0A%0A2.%20The%20tools%20it%20moves%20through%3A%0A%0A3.%20The%20staff%20hours%20it%20takes%20each%20week%3A%0A" -}}
 {{- $profile := site.Home.Resources.GetMatch "profile.jpg" -}}
 {{- $avatar := "" -}}
 {{- with $profile -}}
@@ -12,7 +12,7 @@
     <header class="cr-wrap cr-header">
       <a class="cr-brand" href="/">
         <span class="cr-mark" aria-hidden="true">JT</span>
-        <span class="cr-name">Justin Tanner</span>
+        <span class="cr-name">Justin W. Tanner</span>
       </a>
       <nav class="cr-nav" aria-label="Primary">
         <a href="/">Home</a>
@@ -29,7 +29,7 @@
       <div class="cr-pilot-hero-copy">
         <p class="cr-eyebrow">
           {{- with $avatar }}
-          <span class="cr-avatar"><img src="{{ .RelPermalink }}" width="40" height="40" alt="Justin Tanner"></span>
+          <span class="cr-avatar"><img src="{{ .RelPermalink }}" width="40" height="40" alt="Justin W. Tanner"></span>
           {{- end }}
           <span>7-Day Workflow Rescue Pilot</span>
         </p>
@@ -306,7 +306,7 @@
         <p class="cr-pilot-start-note">I will tell you whether it fits this pilot and identify the smallest safe starting point.</p>
       </div>
       <div class="cr-pilot-start-action">
-        <a class="cr-mail" href="{{ $mailto }}">hey@jwtanner.com {{ partial "svgs/cr-arrow-right.html" }}</a>
+        <a class="cr-mail" href="{{ $mailto }}">pilot@jwtanner.com {{ partial "svgs/cr-arrow-right.html" }}</a>
         <p class="cr-pilot-start-hint">Opens an email with the subject prefilled.</p>
       </div>
     </div>

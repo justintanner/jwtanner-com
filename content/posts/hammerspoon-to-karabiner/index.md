@@ -1,7 +1,7 @@
 ---
 title: Porting my Hammerspoon script to Karabiner
 description: My impressions of Karabiner and why I moved away from Hammerspoon
-author: Justin Tanner
+author: Justin W. Tanner
 date: 2024-08-29
 image: "cover.jpg"
 ---

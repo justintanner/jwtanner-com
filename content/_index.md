@@ -1,6 +1,6 @@
 ---
-title: "Justin Tanner"
-description: "Justin Tanner builds software factories: fleets of coding agents that take work from a queue, ship it, and show their proof. His runs on Gas City."
+title: "Justin W. Tanner"
+description: "Justin W. Tanner builds software factories: fleets of coding agents that take work from a queue, ship it, and show their proof. His runs on Gas City."
 image: "profile.jpg"
 
 # Screenshots of unreleased work. Each entry renders only when its file
