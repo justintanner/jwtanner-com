@@ -210,7 +210,7 @@ body {
 
 .cr-title {
   margin-top: 18px;
-  font-size: clamp(44px, 5.85vw, 84px);
+  font-size: clamp(44px, 5.85vw, 80px);
   font-weight: 700;
   line-height: .98;
   letter-spacing: -.015em;
@@ -478,6 +478,25 @@ body {
   letter-spacing: -.01em;
   color: var(--cr-white);
   text-wrap: balance;
+}
+
+.cr-h2 a {
+  text-decoration-color: var(--cr-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .14em;
+}
+
+.cr-h2 a:hover {
+  color: var(--cr-accent);
+}
+
+/* One sentence group per line; the intro paragraph then sits under the heading. */
+.cr-h2-lines > span {
+  display: block;
+}
+
+.cr-section-head.cr-section-head-stack > div {
+  flex-basis: 100%;
 }
 
 .cr-section-head {
@@ -917,7 +936,7 @@ body {
 
   .cr-title {
     margin-top: 14px;
-    font-size: min(50px, 12.4vw);
+    font-size: min(50px, 10.2vw);
   }
 
   .cr-lede {
