@@ -1,6 +1,5 @@
 /resources/_gen/
 /public
-/assets/recent-commits.tsv
 .DS_Store
 .idea
 .code

@@ -1,12 +1,11 @@
-# Claude Academy courses behind the homepage level meter
-# (layouts/partials/level-meter.html), in the order Justin takes them.
+# Claude Academy courses behind the homepage certificates row
+# (layouts/index.html), in the order Justin takes them.
 #
 # When he finishes a course, set its `completed` date (quoted, YYYY-MM-DD) and
 # `verify`, the academy.claude.com/verify/ link printed on the badge. Some courses
-# award no badge; leave `verify` out for those and no Verify link is shown. The meter
-# counts levels and lessons from this file, and the first course without a
-# `completed` date is shown as the next quest. `lessons` is the lesson count on
-# the course's Academy page.
+# award no badge; leave `verify` out for those and the course is listed without
+# a link. Only courses with a `completed` date are shown. `lessons` is the
+# lesson count on the course's Academy page.
 collection: "https://academy.claude.com/collections/build-with-claude"
 courses:
   - title: "Claude Code 101"

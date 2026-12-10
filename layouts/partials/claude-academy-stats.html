@@ -1,8 +1,8 @@
 {{- /*
-  The Claude Academy numbers, counted once from data/claude_academy.yaml for
-  both the level meter and the header HUD, so the two can never disagree.
-  Each course with a `completed` date is a level; `next` is the index of the
-  first course without one (-1 when every course is done).
+  The Claude Academy numbers, counted from data/claude_academy.yaml for the
+  homepage's certificates row. `level` is the number of courses with a
+  `completed` date; `next` is the index of the first course without one (-1
+  when every course is done).
 */ -}}
 {{- $courses := hugo.Data.claude_academy.courses -}}
 {{- $total := 0 -}}
