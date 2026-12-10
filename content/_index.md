@@ -1,13 +1,12 @@
 ---
 title: "Justin Tanner"
-description: "Justin Tanner builds software factories: fleets of coding agents that take work from a queue, ship it, and show their proof. His runs on Gas City."
+description: "Justin Tanner builds software factories. The 7-Day Workflow Rescue Pilot: one recurring workflow, one auditable automation, seven days. Zero fee for the first three teams that start in December 2026."
 image: "profile.jpg"
 
-# Screenshots of unreleased work. Each entry renders only when its file
-# exists next to this page (content/<file>); the section is hidden until at
-# least one does. The first entry also fills the dashboard window in the
-# hero, where `badge` (optional) is shown in its title bar. Add another
-# entry and image to show more.
+# Screenshots of unreleased work. The first entry whose file exists next to
+# this page (content/<file>) is shown in the How it works block, with
+# `badge` (optional) in its title bar; without one the block shows only the
+# factory's steps.
 screenshots:
   - file: "superlzy-dash.png"
     title: "superlzy-dash"

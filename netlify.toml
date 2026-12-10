@@ -1,6 +1,5 @@
 [build]
-  # recent-commits.sh feeds the homepage "Proof" panel and never fails.
-  command = "sh scripts/recent-commits.sh && hugo --gc --minify"
+  command = "hugo --gc --minify"
   publish = "public"
 
 [build.environment]
