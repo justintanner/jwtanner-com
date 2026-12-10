@@ -357,6 +357,12 @@ body {
   color: var(--cr-white);
 }
 
+/* Keeps the last words of a spec row together, so a row that wraps on a
+   phone breaks at the phrase and not one word from the end. */
+.cr-nw {
+  white-space: nowrap;
+}
+
 .cr-spec-price {
   display: flex;
   align-items: center;
