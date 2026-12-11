@@ -274,6 +274,9 @@
         <li>Maintained daily-workflow software used by scientific teams and added hundreds of automated tests so it could change safely.</li>
         <li>Founded and built CollectionPub, from an Airtable-style interface and data model to published collection sites.</li>
         <li>My own city of coding agents, Superlzy, runs on <a href="https://github.com/gastownhall/gascity">Gas&nbsp;City</a>. This website is one of its projects.</li>
+        {{- with site.Data.upstream_prs }}
+        <li>Maintainers of Gas&nbsp;City and DoltLite have merged {{ .merged }} of the {{ .decided }} pull requests from my agents that they have decided.</li>
+        {{- end }}
       </ul>
 
       <div class="cr-arch">
