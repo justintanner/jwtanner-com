@@ -116,6 +116,18 @@
         {{- end }}
       </div>
 
+      {{- /* What other projects' maintainers did with the agents' pull requests,
+             from data/upstream_prs.yaml. */ -}}
+      {{- with site.Data.upstream_prs }}
+      <div class="cr-certs" id="upstream">
+        <p class="cr-certs-label">Merged by outside maintainers · {{ .merged }} of {{ .decided }} pull requests decided</p>
+        <ul class="cr-certs-list">
+          {{- range .repos }}
+          <li><a href="{{ .url }}" aria-label="The agents' merged pull requests in {{ .name }}">{{ .name }} · {{ .merged }} {{ partial "svgs/cr-arrow-up-right.html" }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
     </div>
   </section>
 

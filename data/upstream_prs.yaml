@@ -1,0 +1,26 @@
+# Pull requests the city's agents (GitHub user superlzyguy) have sent to other
+# people's projects. Behind the "Merged by outside maintainers" row on the home
+# page (layouts/index.html) and the last line of "Why me" on /pilot.
+#
+# Recount before changing a number:
+#   gh api -X GET search/issues --paginate \
+#     -f q='author:superlzyguy type:pr -user:justintanner -user:superlzyguy'
+#
+# merged:  merged by the project's own maintainers.
+# decided: merged, plus closed by a maintainer. A pull request the agents
+#          withdrew themselves counts in neither.
+# open:    still waiting, drafts included.
+as_of: "2026-12-11"
+merged: 7
+decided: 8
+open: 9
+repos:
+  - name: "Gas City"
+    merged: 5
+    url: "https://github.com/gastownhall/gascity/pulls?q=is%3Apr+author%3Asuperlzyguy+is%3Amerged"
+  - name: "Gas City packs"
+    merged: 1
+    url: "https://github.com/gastownhall/gascity-packs/pulls?q=is%3Apr+author%3Asuperlzyguy+is%3Amerged"
+  - name: "DoltLite"
+    merged: 1
+    url: "https://github.com/dolthub/doltlite/pulls?q=is%3Apr+author%3Asuperlzyguy+is%3Amerged"
