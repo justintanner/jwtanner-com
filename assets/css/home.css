@@ -357,6 +357,12 @@ body {
   color: var(--cr-white);
 }
 
+/* Keeps the last words of a spec row together, so a row that wraps on a
+   phone breaks at the phrase and not one word from the end. */
+.cr-nw {
+  white-space: nowrap;
+}
+
 .cr-spec-price {
   display: flex;
   align-items: center;
@@ -526,6 +532,51 @@ body {
 
 .cr-section-intro a:hover {
   color: var(--cr-white);
+}
+
+/* ---- About human --------------------------------------------------- */
+
+.cr-human-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.cr-human-photo {
+  position: relative;
+  width: 180px;
+  padding: 6px;
+  border: 1px solid var(--cr-line);
+  background: var(--cr-panel);
+}
+
+.cr-human-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cr-human-copy {
+  margin-top: 18px;
+  max-width: 640px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--cr-muted);
+}
+
+.cr-human-copy p + p {
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .cr-human-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cr-human-photo {
+    width: 132px;
+  }
 }
 
 /* ---- Steps (/pilot's four-step flow) ------------------------------- */

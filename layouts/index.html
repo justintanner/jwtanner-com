@@ -3,6 +3,8 @@
        original), at three times the 40px it is shown at. */ -}}
 {{- $profile := .Resources.GetMatch "profile.jpg" -}}
 {{- $avatar := (($profile.Crop "519x454 TopLeft").Crop "359x359 BottomRight").Resize "120x120 webp q85" -}}
+{{- /* The same crop at twice the 180px it is shown at in About human. */ -}}
+{{- $portrait := (($profile.Crop "519x454 TopLeft").Crop "359x359 BottomRight").Resize "360x360 webp q85" -}}
 
 {{- /* The first screenshot listed in front matter that has a matching page
        resource is shown in the How it works block. */ -}}
@@ -44,7 +46,7 @@
           <span>Let agents run it.<span class="cr-caret" aria-hidden="true"></span></span>
         </h1>
         <p class="cr-lede">I map how work moves through your team, then build the agents that run it, reviewed by a senior software dev. Your first workflow is automated in seven days.</p>
-        <p class="cr-offer">December 2026 · zero fee for the first three teams</p>
+        <p class="cr-offer">US$0 for the first three teams in December 2026, then US$1,000 fixed.</p>
         <div class="cr-actions">
           <a class="cr-btn cr-btn-solid" href="/pilot/">See the 7-day pilot {{ partial "svgs/cr-arrow-right.html" }}</a>
           <a class="cr-btn cr-btn-ghost" href="#factory">How it works {{ partial "svgs/cr-arrow-down.html" }}</a>
@@ -63,10 +65,13 @@
         <dl class="cr-spec-list">
           <div><dt>Scope</dt><dd>One recurring workflow</dd></div>
           <div><dt>Systems</dt><dd>Up to three you already use</dd></div>
+          <div><dt>Goal</dt><dd>At least 50% fewer <span class="cr-nw">manual handoffs</span></dd></div>
+          <div><dt>You get</dt><dd>The automation, the map <span class="cr-nw">and a runbook</span></dd></div>
+          <div><dt>Calls</dt><dd>A 60–90 minute intake, <span class="cr-nw">a 30-minute handoff</span></dd></div>
         </dl>
         <p class="cr-spec-price">
           <strong>US$0</strong>
-          <span>for the first three teams that start in December 2026, then US$1,000 fixed.</span>
+          <span>for the first three teams in December 2026, then US$1,000 fixed.</span>
         </p>
       </aside>
     </div>
@@ -109,6 +114,28 @@
           </figcaption>
         </figure>
         {{- end }}
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cr-section cr-human" id="human">
+    <div class="cr-wrap">
+      <div class="cr-human-grid">
+        <figure class="cr-human-photo">
+          <span class="cr-corner cr-corner-tl" aria-hidden="true"></span>
+          <span class="cr-corner cr-corner-br" aria-hidden="true"></span>
+          <img src="{{ $portrait.RelPermalink }}" width="180" height="180" loading="lazy" decoding="async" alt="Justin W. Tanner">
+        </figure>
+        <div>
+          <p class="cr-kicker">About human</p>
+          <h2 class="cr-h2">I'm Justin. I check the work.</h2>
+          <div class="cr-human-copy">
+            <p>I've shipped production software for 20+ years and added hundreds of automated tests so old code could change safely.</p>
+            <p>Since 2024 my own work has run through a city of AI agents every day. I know where agents go wrong, and I read what they ship before it reaches you.</p>
+            <p>I'm new to selling this. The first three pilots are free because I want case studies with real names on them.</p>
+          </div>
+        </div>
       </div>
 
       {{- with $academy.level }}
