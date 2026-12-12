@@ -1,0 +1,47 @@
+{{- define "main" -}}
+{{- $published := now -}}
+
+<main class="cr cr-privacy">
+  <section class="cr-top">
+    <header class="cr-wrap cr-header">
+      <a class="cr-brand" href="/">
+        <span class="cr-mark" aria-hidden="true">JT</span>
+        <span class="cr-name">Justin W. Tanner</span>
+      </a>
+      <nav class="cr-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/pilot/">Pilot</a>
+        <a href="/archive/">Archive</a>
+        <a class="cr-nav-cta" href="mailto:pilot@jwtanner.com">Email</a>
+      </nav>
+    </header>
+
+    <div class="cr-wrap cr-privacy-hero">
+      <p class="cr-kicker">Privacy &amp; data deletion</p>
+      <h1 class="cr-title cr-privacy-title">{{ .Title }}</h1>
+      <p class="cr-privacy-meta">Last updated <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+    </div>
+  </section>
+
+  <section class="cr-section">
+    <div class="cr-wrap">
+      <article class="cr-privacy-body">
+        {{ .Content }}
+      </article>
+    </div>
+  </section>
+
+  <footer class="cr-footer">
+    <div class="cr-wrap">
+      <p>Last publish <time datetime="{{ $published.Format "2006-01-02" }}">{{ $published.Format "2 January 2006" }}</time> · built and published by an agent</p>
+      <nav aria-label="Elsewhere">
+        <a href="/">Home</a>
+        <a href="/pilot/">Pilot</a>
+        <a href="https://github.com/justintanner">GitHub</a>
+        <a href="https://x.com/justinwtanner">X</a>
+        <a href="/archive/">Archive</a>
+      </nav>
+    </div>
+  </footer>
+</main>
+{{- end -}}

@@ -1,6 +1,6 @@
 {{ partial "meta.html" . }}
 
-{{- if or .IsHome (eq .Type "pilot") -}}
+{{- if or .IsHome (eq .Type "pilot") (eq .Type "privacy") -}}
 {{- /* Control Room pages share assets/css/home.css and its fonts. */ -}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,6 +10,10 @@
 {{- if eq .Type "pilot" -}}
 {{- $pilot := resources.Get "css/pilot.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $pilot.RelPermalink }}" integrity="{{ $pilot.Data.Integrity }}"/>
+{{- end -}}
+{{- if eq .Type "privacy" -}}
+{{- $privacy := resources.Get "css/privacy.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $privacy.RelPermalink }}" integrity="{{ $privacy.Data.Integrity }}"/>
 {{- end -}}
 {{- else -}}
 

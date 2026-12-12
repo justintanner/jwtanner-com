@@ -1,0 +1,109 @@
+/* /privacy: Privacy Policy and data deletion instructions.
+   Loaded on top of assets/css/home.css (Control Room tokens & base rules). */
+
+.cr-privacy-hero {
+  padding-top: clamp(20px, 2.4vw, 36px);
+  padding-bottom: clamp(28px, 3vw, 44px);
+  border-bottom: 1px solid var(--cr-line);
+}
+
+.cr-privacy-title {
+  margin-top: 12px;
+  font-size: clamp(36px, 4.4vw, 60px);
+}
+
+.cr-privacy-meta {
+  margin-top: 12px;
+  font: 12px/1.5 var(--cr-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+.cr-privacy-body {
+  max-width: 720px;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--cr-text);
+}
+
+.cr-privacy-body > p + p,
+.cr-privacy-body > ul + p,
+.cr-privacy-body > ol + p {
+  margin-top: 16px;
+}
+
+.cr-privacy-body h2 {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--cr-line-soft);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cr-white);
+  scroll-margin-top: 24px;
+}
+
+.cr-privacy-body h2 + p,
+.cr-privacy-body h2 + ul,
+.cr-privacy-body h2 + ol {
+  margin-top: 14px;
+}
+
+.cr-privacy-body ul,
+.cr-privacy-body ol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cr-privacy-body ul li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.cr-privacy-body ul li::before {
+  content: "";
+  position: absolute;
+  top: .68em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--cr-accent);
+}
+
+.cr-privacy-body ol {
+  counter-reset: priv-step;
+}
+
+.cr-privacy-body ol li {
+  position: relative;
+  padding-left: 28px;
+  counter-increment: priv-step;
+}
+
+.cr-privacy-body ol li::before {
+  content: "0" counter(priv-step);
+  position: absolute;
+  top: .22em;
+  left: 0;
+  font: 600 12px/1.4 var(--cr-mono);
+  color: var(--cr-accent);
+}
+
+.cr-privacy-body strong {
+  color: var(--cr-white);
+  font-weight: 600;
+}
+
+.cr-privacy-body a {
+  color: var(--cr-accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+}
+
+.cr-privacy-body a:hover {
+  color: var(--cr-white);
+}
