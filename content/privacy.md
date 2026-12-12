@@ -1,11 +1,11 @@
 ---
 title: "Privacy Policy"
-description: "How Justin W. Tanner handles data on jwtanner.com and through email and WhatsApp messaging (apicity)."
+description: "How Justin Tanner handles data on jwtanner.com and through email and WhatsApp messaging (apicity)."
 type: "privacy"
 date: 2026-12-12
 ---
 
-This policy covers **jwtanner.com** and the **apicity** WhatsApp Business messaging integration, operated by Justin W. Tanner.
+This policy covers **jwtanner.com** and the **apicity** WhatsApp Business messaging integration, operated by **Justin Tanner**.
 
 ## What is collected {#collected}
 
