@@ -32,3 +32,5 @@ courses:
   - title: "Introduction to evals"
     url: "https://academy.claude.com/courses/introduction-to-evals"
     lessons: 4
+    completed: "2026-12-13"
+    verify: "https://academy.claude.com/verify/bfdda01ae8a27585b04bb0b782919bb2"
