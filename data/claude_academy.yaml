@@ -26,6 +26,8 @@ courses:
   - title: "Claude Platform 101"
     url: "https://academy.claude.com/courses/claude-platform-101"
     lessons: 13
+    completed: "2026-12-14"
+    verify: "https://academy.claude.com/verify/8485a761f4e457d10eae201beda24310"
   - title: "Introduction to Model Context Protocol"
     url: "https://academy.claude.com/courses/introduction-to-model-context-protocol"
     lessons: 10
