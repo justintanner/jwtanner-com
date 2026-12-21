@@ -279,7 +279,7 @@ body {
   color: var(--cr-white);
 }
 
-/* The December edition, in amber under the lede, with a blinking light. */
+/* The price, in amber under the lede, with a blinking light. */
 .cr-offer {
   display: flex;
   align-items: center;
