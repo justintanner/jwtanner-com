@@ -32,16 +32,7 @@
   color: var(--cr-text);
 }
 
-/* ---- December zero-fee panel (above the fold) ---------------------- */
-
-.cr-pilot-panel {
-  position: relative;
-  border: 1px solid var(--cr-accent);
-  background:
-    repeating-linear-gradient(0deg, rgba(47, 224, 255, .025) 0 1px, transparent 1px 4px),
-    var(--cr-panel);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
-}
+/* ---- Panel title bar and bullet list ------------------------------- */
 
 .cr-pilot-panel-bar {
   display: flex;
@@ -59,34 +50,6 @@
 
 .cr-pilot-panel-bar span:first-child {
   color: var(--cr-accent);
-}
-
-.cr-pilot-panel-body {
-  padding: clamp(20px, 2.2vw, 28px);
-}
-
-.cr-pilot-price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px 16px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--cr-line-soft);
-}
-
-.cr-pilot-price strong {
-  font-size: clamp(44px, 4.4vw, 60px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.02em;
-  color: var(--cr-accent);
-}
-
-.cr-pilot-price span {
-  flex: 1 1 200px;
-  font-size: 16px;
-  line-height: 1.45;
-  color: var(--cr-white);
 }
 
 .cr-pilot-list {
@@ -125,26 +88,6 @@
 .cr-pilot-list strong {
   color: var(--cr-white);
   font-weight: 600;
-}
-
-.cr-pilot-panel-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px clamp(20px, 2.2vw, 28px);
-  border-top: 1px solid var(--cr-line);
-  background: var(--cr-bg-raised);
-  font: 12px/1.3 var(--cr-mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--cr-muted);
-}
-
-.cr-pilot-panel-foot strong {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--cr-white);
 }
 
 /* ---- Two-column split panels (Problem/Outcome, Fit/Not included) --- */
@@ -252,35 +195,12 @@
   background: var(--cr-panel);
 }
 
-.cr-tier-featured {
-  border-color: var(--cr-accent);
-  background:
-    repeating-linear-gradient(0deg, rgba(47, 224, 255, .025) 0 1px, transparent 1px 4px),
-    var(--cr-panel);
-}
-
 .cr-tier-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-}
-
-.cr-tier-badge {
-  padding: 4px 10px;
-  border: 1px solid rgba(255, 176, 46, .55);
-  font: 700 11px/1.2 var(--cr-mono);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--cr-amber);
-}
-
-.cr-tier-note {
-  font: 11px/1.2 var(--cr-mono);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--cr-muted);
 }
 
 .cr-tier-price {
@@ -301,18 +221,10 @@
   color: var(--cr-white);
 }
 
-.cr-tier-featured .cr-tier-price strong {
-  color: var(--cr-accent);
-}
-
 .cr-tier-price span {
   font-size: 16px;
   line-height: 1.45;
   color: var(--cr-muted);
-}
-
-.cr-tier-featured .cr-tier-price span {
-  color: var(--cr-text);
 }
 
 .cr-tier-cta {
@@ -525,26 +437,9 @@
     font-size: 10px;
   }
 
-  .cr-pilot-panel-body {
-    padding: 18px 16px;
-  }
-
-  .cr-pilot-price strong {
-    font-size: 40px;
-  }
-
-  .cr-pilot-price span {
-    font-size: 15px;
-  }
-
   .cr-pilot-list {
     gap: 10px;
     font-size: 14.5px;
-  }
-
-  .cr-pilot-panel-foot {
-    padding: 12px 16px;
-    font-size: 11px;
   }
 
   .cr-pilot-split,
