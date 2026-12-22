@@ -118,7 +118,7 @@
 
       {{- /* What other projects' maintainers did with the agents' pull requests,
              from data/upstream_prs.yaml. */ -}}
-      {{- with site.Data.upstream_prs }}
+      {{- with hugo.Data.upstream_prs }}
       <div class="cr-certs" id="upstream">
         <p class="cr-certs-label">Merged by outside maintainers · {{ .merged }} of {{ .decided }} pull requests decided</p>
         <ul class="cr-certs-list">
