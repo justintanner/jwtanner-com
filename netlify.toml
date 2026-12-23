@@ -4,3 +4,14 @@
 
 [build.environment]
   HUGO_VERSION = "0.172.4"
+
+# The offer page was removed on 2026-12-23. Old links to it land on the home page.
+[[redirects]]
+  from = "/pilot/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/pilot"
+  to = "/"
+  status = 301

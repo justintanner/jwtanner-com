@@ -1,17 +1,13 @@
 {{ partial "meta.html" . }}
 <meta name="facebook-domain-verification" content="gwaihi5whvsmqbhcd4d3n1cm5b4oc8" />
 
-{{- if or .IsHome (eq .Type "pilot") (eq .Type "privacy") -}}
+{{- if or .IsHome (eq .Type "privacy") -}}
 {{- /* Control Room pages share assets/css/home.css and its fonts. */ -}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap">
 {{- $home := resources.Get "css/home.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $home.RelPermalink }}" integrity="{{ $home.Data.Integrity }}"/>
-{{- if eq .Type "pilot" -}}
-{{- $pilot := resources.Get "css/pilot.css" | minify | fingerprint -}}
-<link rel="stylesheet" href="{{ $pilot.RelPermalink }}" integrity="{{ $pilot.Data.Integrity }}"/>
-{{- end -}}
 {{- if eq .Type "privacy" -}}
 {{- $privacy := resources.Get "css/privacy.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $privacy.RelPermalink }}" integrity="{{ $privacy.Data.Integrity }}"/>
