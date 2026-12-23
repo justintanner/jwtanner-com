@@ -1,0 +1,5 @@
+{{- /* "9 pull requests, 5 videos" for one night of data/night_shift.json. */ -}}
+{{- $parts := slice -}}
+{{- if .merged }}{{ $parts = $parts | append (printf "%d %s" (int .merged) (cond (eq (int .merged) 1) "pull request" "pull requests")) }}{{ end -}}
+{{- if .videos }}{{ $parts = $parts | append (printf "%d %s" (int .videos) (cond (eq (int .videos) 1) "video" "videos")) }}{{ end -}}
+{{- delimit $parts ", " -}}

@@ -20,6 +20,12 @@
 {{- $academy := partial "claude-academy-stats.html" . -}}
 {{- $published := now -}}
 
+{{- /* What the agents shipped overnight, from data/night_shift.json
+       (written by scripts/night_shift.py). Nights are named by the morning
+       they end on. */ -}}
+{{- $shift := hugo.Data.night_shift -}}
+{{- $recent := last 14 $shift.nights -}}
+
 <main class="cr">
   <section class="cr-top">
     <header class="cr-wrap cr-header">
@@ -28,10 +34,10 @@
         <span class="cr-name">Justin W. Tanner</span>
       </a>
       <nav class="cr-nav" aria-label="Primary">
+        <a href="#nights">Nights</a>
         <a href="#factory">How it works</a>
         <a href="/archive/">Archive</a>
-        <a href="mailto:pilot@jwtanner.com">Contact</a>
-        <a class="cr-nav-cta" href="/pilot/">7-Day Pilot</a>
+        <a class="cr-nav-cta" href="#follow">Follow</a>
       </nav>
     </header>
 
@@ -42,42 +48,99 @@
           <span>I build software factories</span>
         </p>
         <h1 class="cr-title">
-          <span>Map the process.</span>
-          <span>Let agents run it.<span class="cr-caret" aria-hidden="true"></span></span>
+          <span>The factory</span>
+          <span>works at night.<span class="cr-caret" aria-hidden="true"></span></span>
         </h1>
-        <p class="cr-lede">I map how work moves through your team, then build the agents that run it, reviewed by a senior software dev. Your first workflow is automated in seven days.</p>
-        <p class="cr-offer">US$0 for the first three teams in December 2026, then US$1,000 fixed.</p>
+        <p class="cr-lede">{{ .Description }}</p>
+        {{- with $shift.latest }}
+        <p class="cr-offer">Latest night · {{ (time.AsTime .morning).Format "2 Jan" }} · {{ partial "night-counts.html" . }}</p>
+        {{- end }}
         <div class="cr-actions">
-          <a class="cr-btn cr-btn-solid" href="/pilot/">See the 7-day pilot {{ partial "svgs/cr-arrow-right.html" }}</a>
+          <a class="cr-btn cr-btn-solid" href="#nights">See the nights {{ partial "svgs/cr-arrow-down.html" }}</a>
           <a class="cr-btn cr-btn-ghost" href="#factory">How it works {{ partial "svgs/cr-arrow-down.html" }}</a>
         </div>
       </div>
 
-      <aside class="cr-spec" aria-label="The 7-Day Workflow Rescue Pilot at a glance">
+      <aside class="cr-spec" aria-label="The night shift at a glance">
         <span class="cr-corner cr-corner-tl" aria-hidden="true"></span>
         <span class="cr-corner cr-corner-tr" aria-hidden="true"></span>
         <span class="cr-corner cr-corner-bl" aria-hidden="true"></span>
         <span class="cr-corner cr-corner-br" aria-hidden="true"></span>
         <p class="cr-spec-bar">
-          <span>7-Day Workflow Rescue Pilot</span>
-          <span>Spec</span>
+          <span>Night shift</span>
+          <span>{{ $shift.window.start }}–{{ $shift.window.end }}</span>
         </p>
+        <div class="cr-bars">
+          <p class="cr-bars-label">Pull requests merged overnight · last {{ len $recent }} nights</p>
+          <ol class="cr-bars-row">
+            {{- range $recent }}
+            {{- $day := time.AsTime .morning }}
+            {{- $height := cond (gt $shift.max_merged 0) (div (mul 100.0 .merged) $shift.max_merged) 0.0 }}
+            <li{{ if .videos }} class="cr-bars-video"{{ end }} title="{{ $day.Format "Mon 2 Jan" }}: {{ partial "night-counts.html" . }}">
+              <span class="cr-bars-n">{{ .merged }}</span>
+              <span class="cr-bars-track"><span class="cr-bars-fill" style="height: {{ printf "%.0f" $height }}%"></span></span>
+              <span class="cr-bars-day">{{ $day.Format "2" }}</span>
+            </li>
+            {{- end }}
+          </ol>
+          <p class="cr-bars-key"><span class="cr-key-code">Pull requests</span><span class="cr-key-video">Night with video drafts</span></p>
+        </div>
         <dl class="cr-spec-list">
-          <div><dt>Scope</dt><dd>One recurring workflow</dd></div>
-          <div><dt>Systems</dt><dd>Up to three you already use</dd></div>
-          <div><dt>Goal</dt><dd>At least 50% fewer <span class="cr-nw">manual handoffs</span></dd></div>
-          <div><dt>You get</dt><dd>The automation, the map <span class="cr-nw">and a runbook</span></dd></div>
-          <div><dt>Calls</dt><dd>None: our agents chat <span class="cr-nw">by email, WhatsApp, etc.</span></dd></div>
+          {{- with $shift.latest }}
+          <div><dt>Latest</dt><dd>{{ (time.AsTime .morning).Format "Mon 2 Jan" }}: <span class="cr-nw">{{ partial "night-counts.html" . }}</span></dd></div>
+          {{- end }}
+          {{- with $shift.busiest }}
+          <div><dt>Busiest</dt><dd>{{ (time.AsTime .morning).Format "Mon 2 Jan" }}: <span class="cr-nw">{{ partial "night-counts.html" . }}</span></dd></div>
+          {{- end }}
+          {{- if $shift.videos }}
+          <div><dt>Videos</dt><dd>{{ $shift.videos }} drafts <span class="cr-nw">in {{ $shift.video_nights }} {{ cond (eq $shift.video_nights 1) "night" "nights" }}</span></dd></div>
+          {{- end }}
         </dl>
         <p class="cr-spec-price">
-          <strong>US$0</strong>
-          <span>for the first three teams in December 2026, then US$1,000 fixed.</span>
+          <strong>{{ $shift.merged }}</strong>
+          <span>pull requests merged overnight since {{ (time.AsTime $shift.since).Format "2 January 2006" }}, all in public repositories.</span>
         </p>
       </aside>
     </div>
   </section>
 
-  <section class="cr-section cr-section-alt" id="factory">
+  <section class="cr-section cr-section-alt" id="nights">
+    <div class="cr-wrap">
+      <div class="cr-section-head">
+        <div>
+          <p class="cr-kicker">Night shift</p>
+          <h2 class="cr-h2">What I woke up to.</h2>
+        </div>
+        <p class="cr-section-intro">A night is {{ $shift.window.start }} to {{ $shift.window.end }}, my time. Pull requests are the ones my agents merged in public repositories; each count links to them on GitHub. Videos are drafts, and I pick which ones get posted.</p>
+      </div>
+
+      <ol class="cr-nights">
+        {{- range first 7 (collections.Reverse $shift.nights) }}
+        {{- $day := time.AsTime .morning }}
+        <li{{ if not (or .merged .videos) }} class="cr-nights-off"{{ end }}>
+          <time datetime="{{ .morning }}">{{ $day.Format "Mon 2 Jan" }}</time>
+          {{- if or .merged .videos }}
+          <p>
+            {{- if .merged }}<strong>{{ .merged }}</strong> {{ cond (eq .merged 1) "pull request" "pull requests" }} merged{{ else }}<span>No pull requests</span>{{ end -}}
+          </p>
+          <p>
+            {{- if .videos }}<strong class="cr-nights-video">{{ .videos }}</strong> video drafts{{ else }}<span>No videos</span>{{ end -}}
+          </p>
+          <p class="cr-nights-links">
+            {{- range .repos }}
+            <a href="{{ .url }}" aria-label="The {{ .merged }} pull requests merged in {{ .name }} that night, on GitHub">{{ .name }} {{ partial "svgs/cr-arrow-up-right.html" }}</a>
+            {{- end }}
+          </p>
+          {{- else }}
+          <p class="cr-nights-idle">Factory off</p>
+          {{- end }}
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </section>
+
+  <section class="cr-section" id="factory">
     <div class="cr-wrap">
       <div class="cr-section-head cr-section-head-stack">
         <div>
@@ -131,7 +194,7 @@
     </div>
   </section>
 
-  <section class="cr-section cr-human" id="human">
+  <section class="cr-section cr-section-alt cr-human" id="human">
     <div class="cr-wrap">
       <div class="cr-human-grid">
         <figure class="cr-human-photo">
@@ -145,7 +208,6 @@
           <div class="cr-human-copy">
             <p>I've shipped production software for 20+ years and added hundreds of automated tests so old code could change safely.</p>
             <p>Since 2024 my own work has run through a city of AI agents every day. I know where agents go wrong, and I read what they ship before it reaches you.</p>
-            <p>I'm new to selling this. The first three pilots are free because I want case studies with real names on them.</p>
           </div>
         </div>
       </div>
@@ -171,10 +233,14 @@
     </div>
   </section>
 
-  <section class="cr-contact" id="contact">
+  <section class="cr-contact" id="follow">
     <div class="cr-wrap">
-      <h2>Have a workflow that keeps repeating?</h2>
-      <a class="cr-mail" href="mailto:pilot@jwtanner.com">pilot@jwtanner.com {{ partial "svgs/cr-arrow-right.html" }}</a>
+      <h2>Follow the night shift.</h2>
+      <ul class="cr-follow">
+        {{- range hugo.Data.channels.channels }}
+        <li><a class="cr-mail" href="{{ .url }}">{{ .name }}{{ with .handle }} <span>{{ . }}</span>{{ end }} {{ partial "svgs/cr-arrow-up-right.html" }}</a></li>
+        {{- end }}
+      </ul>
     </div>
   </section>
 
@@ -182,10 +248,10 @@
     <div class="cr-wrap">
       <p>© {{ $published.Format "2006" }} Justin Tanner · Last publish <time datetime="{{ $published.Format "2006-01-02" }}">{{ $published.Format "2 January 2006" }}</time> · built and published by an agent</p>
       <nav aria-label="Elsewhere">
-        <a href="/pilot/">Pilot</a>
-        <a href="https://github.com/justintanner">GitHub</a>
-        <a href="https://x.com/justinwtanner">X</a>
-        <a href="https://www.linkedin.com/in/jwtanner/">LinkedIn</a>
+        {{- range hugo.Data.channels.channels }}
+        <a href="{{ .url }}">{{ .name }}</a>
+        {{- end }}
+        <a href="mailto:pilot@jwtanner.com">Email</a>
         <a href="/archive/">Archive</a>
         <a href="/privacy/">Privacy</a>
       </nav>

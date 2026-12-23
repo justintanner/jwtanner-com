@@ -1,0 +1,13 @@
+# Where the factory's work shows up. Behind the "Follow" band and the footer
+# links of the home page (layouts/index.html), in this order.
+channels:
+  - name: "TikTok"
+    handle: "@jtbkk"
+    url: "https://www.tiktok.com/@jtbkk"
+  - name: "X"
+    handle: "@justinwtanner"
+    url: "https://x.com/justinwtanner"
+  - name: "LinkedIn"
+    url: "https://www.linkedin.com/in/jwtanner/"
+  - name: "GitHub"
+    url: "https://github.com/justintanner"

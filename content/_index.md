@@ -1,6 +1,6 @@
 ---
 title: "Justin W. Tanner"
-description: "I map how work moves through your team, then build the agents that run it, reviewed by a senior software dev. Your first workflow is automated in seven days. US$0 for the first three teams in December 2026, then US$1,000 fixed."
+description: "My city of AI agents writes code and makes videos while I sleep. I check the work in the morning."
 image: "profile.jpg"
 
 # Screenshots of unreleased work. The first entry whose file exists next to
