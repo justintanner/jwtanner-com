@@ -1,5 +1,5 @@
 {
-  "source": "Video drafts left by the city's video lanes, one file per lane and night in the private madmen repository (nights/<date>/<lane>.md, each naming its draft post). Keyed by the morning the night ends on. Counted by hand on 2026-12-23; no night ran on 23 December. scripts/night_shift.py reads this file.",
+  "source": "Video drafts left by the city's video lanes, keyed by the morning the night ends on. Written every morning by the city (madmen-night.py counts) from the entry files in the private madmen repository (nights/<date>/<lane>.md, each naming its draft post). scripts/night_shift.py reads this file.",
   "nights": {
     "2026-12-18": 5,
     "2026-12-19": 5,
