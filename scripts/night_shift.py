@@ -13,7 +13,11 @@ by the morning it ends on. Two things are counted for each night:
           GitHub's search API through the `gh` CLI. Every count comes with a
           link to the same pull requests on github.com.
   videos  video drafts the video lanes left that night, from
-          data/night_videos.json (kept by hand until the city writes it).
+          data/night_videos.json. The city writes that file from the
+          entry files the lanes push.
+
+The city's night-shift order runs this every morning after 08:00 and pushes
+both data files to master, which publishes the site.
 
 Only the Python standard library and `gh` are needed.
 """
@@ -35,6 +39,7 @@ LOCAL = timezone(timedelta(hours=7))
 NIGHT_START = time(22, 0)
 NIGHT_END = time(8, 0)
 DEFAULT_SINCE = date(2026, 12, 1)
+SEARCH_SPAN = timedelta(days=30)  # one GitHub search returns 1000 results at most
 
 
 class Merge(NamedTuple):
@@ -71,24 +76,42 @@ def parse_merge(line: str) -> Merge:
     return Merge(repo, int(number), datetime.fromisoformat(merged_at.replace("Z", "+00:00")))
 
 
-def fetch_merges(since: date) -> list[Merge]:
-    """Every public pull request by the agents merged since the evening before `since`."""
-    first = window_for(since).start.strftime("%Y-%m-%dT%H:%M:%SZ")
-    query = f"author:{AUTHOR} type:pr is:merged is:public merged:>={first}"
+def search_spans(start: datetime, end: datetime) -> list[tuple[datetime, datetime]]:
+    """`start` to `end` in pieces of at most SEARCH_SPAN, each start inclusive and end exclusive."""
+    spans = []
+    while start < end:
+        stop = min(start + SEARCH_SPAN, end)
+        spans.append((start, stop))
+        start = stop
+    return spans
+
+
+def search_merges(start: datetime, end: datetime) -> list[Merge]:
+    query = f"author:{AUTHOR} type:pr is:merged is:public merged:{github_range(start, end)}"
     jq = '.items[] | [(.repository_url | sub("https://api.github.com/repos/"; "")), .number, .pull_request.merged_at] | @tsv'
     command = ["gh", "api", "-X", "GET", "search/issues", "--paginate", "-f", f"q={query}", "-f", "per_page=100", "--jq", jq]
     lines = subprocess.run(command, check=True, capture_output=True, text=True).stdout.splitlines()
     return [parse_merge(line) for line in lines if line]
 
 
+def fetch_merges(since: date, today: date) -> list[Merge]:
+    """Every public pull request by the agents merged from the night into `since` to the night into `today`."""
+    spans = search_spans(window_for(since).start, window_for(today).end)
+    return [merge for start, end in spans for merge in search_merges(start, end)]
+
+
 def stamp(moment: datetime) -> str:
     return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def github_range(start: datetime, end: datetime) -> str:
+    """`start` up to but not including `end`: GitHub's own range is inclusive at both ends."""
+    return f"{stamp(start)}..{stamp(end - timedelta(seconds=1))}"
+
+
 def github_url(repo: str, window: Window) -> str:
-    """The same pull requests on github.com. GitHub's range is inclusive at both ends."""
-    last = window.end - timedelta(seconds=1)
-    query = f"is:pr author:{AUTHOR} is:merged merged:{stamp(window.start)}..{stamp(last)}"
+    """The same pull requests on github.com."""
+    query = f"is:pr author:{AUTHOR} is:merged merged:{github_range(window.start, window.end)}"
     return f"https://github.com/{repo}/pulls?q={quote_plus(query)}"
 
 
@@ -164,7 +187,7 @@ def main() -> None:
     parser.add_argument("--since", type=date.fromisoformat, default=DEFAULT_SINCE, help="first morning to list")
     parser.add_argument("--today", type=date.fromisoformat, default=datetime.now(LOCAL).date(), help="last morning to list")
     args = parser.parse_args()
-    report = build(fetch_merges(args.since), read_videos(VIDEOS), args.since, args.today)
+    report = build(fetch_merges(args.since, args.today), read_videos(VIDEOS), args.since, args.today)
     OUT.write_text(json.dumps(report, indent=2) + "\n")
     print(f"{OUT.relative_to(ROOT)}: {report['merged']} merged and {report['videos']} videos over {len(report['nights'])} nights")
 

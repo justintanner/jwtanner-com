@@ -8,7 +8,7 @@ import subprocess
 from datetime import date, datetime, timezone
 from urllib.parse import unquote_plus
 
-from night_shift import AUTHOR, Merge, build, fetch_merges, github_url, group_by_morning, morning_of, stamp, window_for
+from night_shift import AUTHOR, Merge, build, fetch_merges, github_url, group_by_morning, morning_of, search_spans, stamp, window_for
 
 
 def utc(text: str) -> datetime:
@@ -46,10 +46,18 @@ def test_build_counts_and_picks() -> None:
     assert report["nights"][0]["repos"][0]["name"] == "a"
 
 
+def test_search_spans_cover_the_range_once() -> None:
+    start, end = window_for(date(2026, 12, 1)).start, window_for(date(2027, 2, 14)).end
+    spans = search_spans(start, end)
+    assert len(spans) == 3
+    assert spans[0][0] == start and spans[-1][1] == end
+    assert all(before[1] == after[0] for before, after in zip(spans, spans[1:]))
+
+
 def test_live_night_matches_its_link() -> None:
     morning = date(2026, 12, 18)
     window = window_for(morning)
-    night = group_by_morning(fetch_merges(morning)).get(morning, [])
+    night = group_by_morning(fetch_merges(morning, morning)).get(morning, [])
     assert night, "the night into 18 Dec 2026 had merges"
     repo = night[0].repo
     ours = sum(1 for merge in night if merge.repo == repo)
@@ -65,6 +73,6 @@ def test_live_night_matches_its_link() -> None:
 
 
 if __name__ == "__main__":
-    for check in (test_morning_of_edges, test_window_matches_morning_of, test_build_counts_and_picks, test_live_night_matches_its_link):
+    for check in (test_morning_of_edges, test_window_matches_morning_of, test_build_counts_and_picks, test_search_spans_cover_the_range_once, test_live_night_matches_its_link):
         check()
         print("ok", check.__name__)
