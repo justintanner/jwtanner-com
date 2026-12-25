@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "since": "2026-12-01",
   "author": "superlzyguy",
   "window": {
@@ -334,6 +334,12 @@
           "url": "https://github.com/justintanner/apicity/pulls?q=is%3Apr+author%3Asuperlzyguy+is%3Amerged+merged%3A2026-12-23T15%3A00%3A00Z..2026-12-24T00%3A59%3A59Z"
         }
       ]
+    },
+    {
+      "morning": "2026-12-25",
+      "merged": 0,
+      "videos": 0,
+      "repos": []
     }
   ]
 }
