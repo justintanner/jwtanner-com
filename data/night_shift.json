@@ -1,25 +1,25 @@
 {
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "since": "2026-12-01",
   "author": "superlzyguy",
   "window": {
     "start": "22:00",
     "end": "08:00"
   },
-  "merged": 153,
-  "videos": 26,
-  "video_nights": 6,
+  "merged": 162,
+  "videos": 31,
+  "video_nights": 8,
   "max_merged": 16,
   "latest": {
-    "morning": "2026-12-24",
-    "merged": 8,
-    "videos": 3,
+    "morning": "2026-12-26",
+    "merged": 9,
+    "videos": 2,
     "repos": [
       {
         "name": "apicity",
         "full_name": "justintanner/apicity",
-        "merged": 8,
-        "url": "https://github.com/justintanner/apicity/pulls?q=is%3Apr+author%3Asuperlzyguy+is%3Amerged+merged%3A2026-12-23T15%3A00%3A00Z..2026-12-24T00%3A59%3A59Z"
+        "merged": 9,
+        "url": "https://github.com/justintanner/apicity/pulls?q=is%3Apr+author%3Asuperlzyguy+is%3Amerged+merged%3A2026-12-25T15%3A00%3A00Z..2026-12-26T00%3A59%3A59Z"
       }
     ]
   },
@@ -338,8 +338,21 @@
     {
       "morning": "2026-12-25",
       "merged": 0,
-      "videos": 0,
+      "videos": 3,
       "repos": []
+    },
+    {
+      "morning": "2026-12-26",
+      "merged": 9,
+      "videos": 2,
+      "repos": [
+        {
+          "name": "apicity",
+          "full_name": "justintanner/apicity",
+          "merged": 9,
+          "url": "https://github.com/justintanner/apicity/pulls?q=is%3Apr+author%3Asuperlzyguy+is%3Amerged+merged%3A2026-12-25T15%3A00%3A00Z..2026-12-26T00%3A59%3A59Z"
+        }
+      ]
     }
   ]
 }
