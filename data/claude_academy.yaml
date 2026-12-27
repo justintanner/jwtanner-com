@@ -43,3 +43,8 @@ courses:
     lessons: 9
     completed: "2026-12-27"
     verify: "https://academy.claude.com/verify/c3843751ca4a00521e6398ace0cf6c35"
+  - title: "Introduction to Claude Cowork"
+    url: "https://academy.claude.com/courses/introduction-to-claude-cowork"
+    lessons: 14
+    completed: "2026-12-27"
+    verify: "https://academy.claude.com/verify/d70618772b8d7ca0d36787ea7fe097b0"
