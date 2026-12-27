@@ -31,6 +31,8 @@ courses:
   - title: "Introduction to Model Context Protocol"
     url: "https://academy.claude.com/courses/introduction-to-model-context-protocol"
     lessons: 10
+    completed: "2026-12-27"
+    verify: "https://academy.claude.com/verify/889a4c8bc625629809a8d0112ef76530"
   - title: "Introduction to evals"
     url: "https://academy.claude.com/courses/introduction-to-evals"
     lessons: 4
