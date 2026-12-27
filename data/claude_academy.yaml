@@ -38,3 +38,8 @@ courses:
     lessons: 4
     completed: "2026-12-13"
     verify: "https://academy.claude.com/verify/bfdda01ae8a27585b04bb0b782919bb2"
+  - title: "Claude 101"
+    url: "https://academy.claude.com/courses/claude-101"
+    lessons: 9
+    completed: "2026-12-27"
+    verify: "https://academy.claude.com/verify/c3843751ca4a00521e6398ace0cf6c35"
